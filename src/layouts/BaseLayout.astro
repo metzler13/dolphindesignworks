@@ -3,7 +3,9 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
-import { site } from '../data/site';
+import { site, services } from '../data/site';
+import oswaldLatin from '@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2?url';
+import nunitoLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -11,7 +13,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 const { title = site.title, description = site.description, image = '/og-image.jpg', type = 'website', noindex = false, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,16 +28,37 @@ const org = {
   image: `${site.url}/og-image.jpg`,
   email: site.email,
   telephone: '+1-614-524-4430',
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+1-614-524-4430', email: site.email, areaServed: 'US-OH', availableLanguage: 'English' },
   address: { '@type': 'PostalAddress', addressLocality: 'Pickerington', addressRegion: 'OH', addressCountry: 'US' },
-  areaServed: 'Ohio',
-  founder: { '@type': 'Person', name: site.owner },
+  description: site.description,
+  slogan: 'Affordable web design for Central Ohio small businesses',
+  areaServed: site.areaServed.map((name) => ({ '@type': name === 'Central Ohio' ? 'AdministrativeArea' : 'City', name: name === 'Central Ohio' ? name : `${name}, Ohio` })),
+  knowsAbout: ['Web design', 'Small business websites', 'Church websites', 'Nonprofit websites', 'Website hosting', 'Website maintenance', 'Search engine optimization'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Web design services',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.text, areaServed: 'Central Ohio' } })),
+  },
+  founder: { '@type': 'Person', name: site.owner, jobTitle: 'Web Designer & Developer' },
   sameAs: [site.facebook],
 };
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  url: `${site.url}/`,
+  inLanguage: 'en-US',
+  publisher: { '@id': `${site.url}/#organization` },
+};
+const schemas = [org, website, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" href={oswaldLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -54,8 +77,9 @@ const org = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image:alt" content={`${site.name}: affordable web design in Central Ohio`} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ? [org, jsonLd] : org)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
   </head>
   <body class="flex min-h-dvh flex-col">
     <Header />

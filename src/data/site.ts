@@ -14,15 +14,17 @@ import stjohns from '../assets/uploads/2026-03-stjohns_th.png';
 
 export const site = {
   name: 'Dolphin Design Works',
-  title: 'Dolphin Design Works - Innovative Website Solutions',
+  title: 'Affordable Web Design in Columbus, OH | Dolphin Design Works',
   description:
-    'Affordable, professional web design for Ohio small businesses, churches, and nonprofits. Websites, hosting, daily backups, and ongoing support from Pickerington, Ohio.',
+    'Affordable, professional websites for Columbus and Central Ohio small businesses, churches, and nonprofits. Local Pickerington web designer. Free consultation.',
   url: 'https://dolphindesignworks.com',
   owner: 'Rick Metzler',
   email: 'rick@dolphindesignworks.com',
   phone: '614.524.4430',
   phoneHref: 'tel:+16145244430',
   location: 'Pickerington, Ohio',
+  serviceArea: 'Serving Columbus & Central Ohio',
+  areaServed: ['Columbus', 'Pickerington', 'Reynoldsburg', 'Canal Winchester', 'Central Ohio'],
   facebook: 'https://facebook.com/dolphindesign',
   facebookHandle: '@dolphindesign',
   // Contact form: paste a Web3Forms access key here to use Web3Forms (works on any host, e.g. Cloudflare).

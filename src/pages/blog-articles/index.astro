@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-<BaseLayout title="Blog Articles | Small Business Web Design Columbus | Dolphin Design Works" description="Practical web design, website maintenance, and online-presence advice for Ohio small businesses, churches, and nonprofits.">
+<BaseLayout title="Small Business Web Design Tips | Dolphin Design Works" description="Practical web design, website maintenance, and online-presence advice for Ohio small businesses, churches, and nonprofits.">
   <section class="bg-navy-900 py-16 text-white sm:py-20">
     <div class="container-x">
       <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand">Articles</p>

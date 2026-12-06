@@ -24,7 +24,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'nu
 
 let related: CollectionEntry<'blog'>[] = [];
 let ogImage: string | undefined;
-let jsonLd: Record<string, unknown> | undefined;
+let jsonLd: Record<string, unknown> | Record<string, unknown>[] | undefined;
 if (kind === 'post') {
   const d = entry.data;
   related = (await getCollection('blog', (p) => !p.data.draft && p.id !== entry.id))
@@ -46,9 +46,19 @@ if (kind === 'post') {
     mainEntityOfPage: new URL(`/${entry.id}/`, site.url).toString(),
     ...(ogImage ? { image: new URL(ogImage, site.url).toString() } : {}),
   };
+  jsonLd = [jsonLd, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Articles', item: `${site.url}/blog-articles/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: new URL(`/${entry.id}/`, site.url).toString() },
+    ],
+  }];
 }
+const withBrand = (t: string) => (`${t} | ${site.name}`.length <= 60 ? `${t} | ${site.name}` : t);
 const title = kind === 'post'
-  ? `${entry.data.title} | ${site.name}`
+  ? withBrand(entry.data.title)
   : (entry.data as CollectionEntry<'pages'>['data']).seoTitle ?? `${entry.data.title} | ${site.name}`;
 ---
 <BaseLayout title={title} description={entry.data.description} image={ogImage} type={kind === 'post' ? 'article' : 'website'} jsonLd={jsonLd}>

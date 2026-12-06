@@ -23,9 +23,9 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
       <div>
         <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">More than 20 years of experience</p>
         <h1 class="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-          <span class="text-brand">Affordable</span> Web Design
+          <span class="text-brand">Affordable</span> Web Design <span class="block text-3xl font-medium text-white/90 sm:text-4xl lg:text-5xl mt-2">for Central Ohio Small Businesses</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">We craft beautiful, professional websites tailored for small businesses, churches, and nonprofits. Get online with a stunning website that fits your budget and goals perfectly.</p>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">We craft beautiful, professional websites tailored for small businesses, churches, and nonprofits in Columbus and across Central Ohio. Get online with a stunning website that fits your budget and goals perfectly.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#contact" class="btn-primary">Get a free quote <Icon name="arrow" class="size-5" /></a>
           <a href="#projects" class="btn-ghost">See our work</a>
@@ -38,7 +38,7 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
       </div>
       <div class="relative mx-auto w-full max-w-md lg:max-w-none">
         <div class="absolute -inset-3 rotate-2 rounded-[2rem] bg-brand/80"></div>
-        <Image src={monitor} alt="A desktop monitor on a tidy desk showing the Dolphin Design logo" widths={[480, 720, 960]} sizes="(min-width: 1024px) 40vw, 90vw" class="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-2xl" loading="eager" fetchpriority="high" />
+        <Image src={monitor} alt="Dolphin Design Works web design studio desk in Pickerington, Ohio, with the company logo on screen" widths={[480, 720, 960]} sizes="(min-width: 1024px) 40vw, 90vw" class="relative aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-2xl" loading="eager" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -71,8 +71,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="max-w-2xl">
         <p class="eyebrow">Our services</p>
-        <h2 class="section-title mt-2">Everything your website needs, under one roof</h2>
-        <p class="mt-4 text-lg text-fg-muted">Explore our full range of services designed to elevate your brand, enhance user experience, and drive measurable growth.</p>
+        <h2 class="section-title mt-2">Web design &amp; hosting services in Central Ohio</h2>
+        <p class="mt-4 text-lg text-fg-muted">From first design to hosting and upkeep, we help Columbus-area small businesses, churches, and nonprofits look great online. Explore our full range of services designed to elevate your brand, enhance user experience, and drive measurable growth.</p>
       </div>
       <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
@@ -186,7 +186,7 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
             <ul class="mt-5 space-y-4">
               <li><a href={site.phoneHref} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="phone" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Phone</span><span class="font-semibold">{site.phone}</span></span></a></li>
               <li><a href={`mailto:${site.email}`} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="mail" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Email</span><span class="block break-all font-semibold">{site.email}</span></span></a></li>
-              <li class="flex items-center gap-4"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="pin" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Location</span><span class="font-semibold">{site.location}</span></span></li>
+              <li class="flex items-center gap-4"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="pin" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Location</span><span class="font-semibold">{site.location}</span><span class="block text-sm text-fg-muted">{site.serviceArea}</span></span></li>
               <li><a href={site.facebook} rel="noopener" class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="facebook" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Facebook</span><span class="font-semibold">Follow us {site.facebookHandle}</span></span></a></li>
             </ul>
           </div>
