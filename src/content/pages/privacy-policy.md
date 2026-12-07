@@ -2,9 +2,9 @@
 title: "Privacy Policy"
 seoTitle: "Privacy Principles at Dolphin Design Works"
 description: "Explore our comprehensive Privacy Policy at Dolphin Design Works, ensuring your data privacy and security with transparent practices and detailed guidelines."
-updatedDate: 2025-09-03
+updatedDate: 2026-12-07
 ---
-**Last Updated:** September 1, 2025
+**Last Updated:** December 7, 2026
 
 ### Introduction
 
@@ -24,6 +24,8 @@ Welcome to Dolphin Design Works (“we,” “us,” or “our”). This Privacy
 ### 3\. Cookies & Tracking Technologies
 
 We use cookies and related technologies to recognize returning visitors, improve site functionality, and analyze traffic. You may manage or disable cookies in your browser settings.
+
+Our contact form uses [hCaptcha](https://www.hcaptcha.com/) to protect against spam. hCaptcha may collect information about your device and how you interact with the form to confirm you are a person. Its use is governed by the hCaptcha [Privacy Policy](https://www.hcaptcha.com/privacy) and [Terms of Service](https://www.hcaptcha.com/terms). Messages you send through the form are delivered to us by our form provider, Web3Forms.
 
 ### 4\. Data Sharing & Disclosure
 

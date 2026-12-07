@@ -38,10 +38,34 @@ const formAttrs = useWeb3
   </div>
   <label class="block"><span class="mb-1.5 block text-sm font-semibold">Short description of your project <span class="text-accent-ink">*</span></span>
     <textarea name="message" required rows="5" class="field" placeholder="Tell us about your project, goals, timeline, and any specific requirements…"></textarea></label>
+  {useWeb3 && (
+    <div>
+      <!-- Web3Forms hCaptcha (no site key needed on the free plan). Fixed height stops the button jumping when it loads. -->
+      <div class="h-captcha min-h-[78px]" data-captcha="true"></div>
+      <p id="captcha-error" class="mt-2 hidden text-sm font-semibold text-red-700 dark:text-red-400" role="alert">Please tick the “I am human” box before sending.</p>
+    </div>
+  )}
   <button type="submit" class="btn-primary w-full sm:w-auto">Send message</button>
 </form>
+{useWeb3 && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
 <script>
   // Send visitors back to the thank-you page on whichever address they're viewing (preview or live domain).
   const r = document.querySelector<HTMLInputElement>('#contact-form [data-redirect]');
   if (r) r.value = `${location.origin}/thanks/`;
+
+  // Web3Forms rejects posts without a solved captcha, so stop the send here and say why (per the Web3Forms docs).
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const captchaError = document.getElementById('captcha-error');
+  if (form && form.querySelector('.h-captcha')) {
+    form.addEventListener('submit', (e) => {
+      const token = form.querySelector<HTMLTextAreaElement>('textarea[name="h-captcha-response"]')?.value;
+      if (!token) {
+        e.preventDefault();
+        captchaError?.classList.remove('hidden');
+        form.querySelector('.h-captcha')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        captchaError?.classList.add('hidden');
+      }
+    });
+  }
 </script>
