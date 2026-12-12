@@ -1,8 +1,8 @@
 ---
 // Loads Google Analytics 4 and the Meta Pixel only after the visitor accepts,
 // matching the consent gate the WordPress site had through SEOPress.
-import { site } from '../data/site';
-const { ga4, metaPixel } = site.analytics;
+import { siteConfig } from '../data/site';
+const { ga4, metaPixel } = siteConfig.analytics;
 ---
 <div id="consent" hidden class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-2xl border border-line bg-card p-5 text-fg shadow-2xl sm:inset-x-6" role="dialog" aria-live="polite" aria-label="Cookie consent">
   <p class="text-sm leading-relaxed">This site uses cookies for analytics and advertising. You can accept or decline them. Learn more in our <a href="/privacy-policy/" class="font-semibold text-accent-ink underline">privacy policy</a>.</p>

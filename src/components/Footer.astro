@@ -2,7 +2,9 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/uploads/2025-09-ddw-logo-white.png';
-import { nav, site } from '../data/site';
+import { nav } from '../data/site';
+import { getSite } from '../lib/content';
+const site = await getSite();
 const year = new Date().getFullYear();
 ---
 <footer class="bg-navy-950 text-white/80">

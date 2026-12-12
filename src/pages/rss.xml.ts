@@ -1,15 +1,14 @@
 import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
-import { site } from '../data/site';
+import { getPosts, getSite } from '../lib/content';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const [posts, site] = await Promise.all([getPosts(), getSite()]);
   return rss({
     title: site.name,
     description: 'Web design and website maintenance advice for Ohio small businesses.',
     site: context.site!,
     trailingSlash: true,
-    items: posts.map((p) => ({ title: p.data.title, description: p.data.description, pubDate: p.data.pubDate, link: `/${p.id}/`, categories: p.data.categories })),
+    items: posts.map((p) => ({ title: p.title, description: p.description, pubDate: p.pubDate, link: `/${p.slug}/`, categories: p.categories })),
   });
 }
