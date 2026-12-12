@@ -9,3 +9,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <div class="mt-8 flex justify-center gap-3"><a href="/" class="btn-primary">Home</a></div>
   </section>
 </BaseLayout>
+<script is:inline>
+  // Reloading a deep Studio link (/admin/structure/...) lands here because the Studio is a single static page.
+  // Remember the path and send the visitor to the Studio, which reopens it.
+  if (location.pathname.indexOf('/admin/') === 0) {
+    try { sessionStorage.setItem('ddw-admin-path', location.pathname + location.search + location.hash); } catch (e) {}
+    location.replace('/admin/');
+  }
+</script>

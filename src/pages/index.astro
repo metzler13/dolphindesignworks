@@ -3,14 +3,14 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { site, heroPoints, services, process, projects, testimonials, whyChoose } from '../data/site';
+import SanityImage from '../components/SanityImage.astro';
+import { getSiteData, getLegacyIds } from '../lib/content';
 import headshot from '../assets/uploads/2025-09-rick-headshot-gray-polo-home-office.png';
 import monitor from '../assets/uploads/2025-09-monitor-with-logo.jpg';
-import { getCollection } from 'astro:content';
+// Everything editable comes from Sanity (see src/lib/content.ts).
+const { site, copy, services, projects, testimonials } = await getSiteData();
 // Old WordPress short links (/?p=123, /?page_id=123) -> new URLs, handled in the browser so it works on any host.
-const allPosts = await getCollection('blog');
-const legacyIds: Record<string, string> = { 3: '/privacy-policy/', 373040: '/terms-of-service/', 373131: '/blog-articles/' };
-for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
+const legacyIds = await getLegacyIds();
 ---
 <BaseLayout>
   <script is:inline define:vars={{ legacyIds }}>
@@ -21,17 +21,17 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(247,111,0,0.28),transparent_60%),radial-gradient(40rem_30rem_at_-10%_110%,rgba(26,61,120,0.9),transparent_60%)]"></div>
     <div class="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">More than 20 years of experience</p>
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">{copy.heroEyebrow}</p>
         <h1 class="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-          <span class="text-brand">Affordable</span> Web Design <span class="block text-3xl font-medium text-white/90 sm:text-4xl lg:text-5xl mt-2">for Central Ohio Small Businesses</span>
+          <span class="text-brand">{copy.heroAccent}</span> {copy.heroTitle} <span class="block text-3xl font-medium text-white/90 sm:text-4xl lg:text-5xl mt-2">{copy.heroSubtitle}</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">We craft beautiful, professional websites tailored for small businesses, churches, and nonprofits in Columbus and across Central Ohio. Get online with a stunning website that fits your budget and goals perfectly.</p>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{copy.heroText}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#contact" class="btn-primary">Get a free quote <Icon name="arrow" class="size-5" /></a>
           <a href="#projects" class="btn-ghost">See our work</a>
         </div>
         <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white/90">
-          {heroPoints.map((p) => (
+          {copy.heroPoints.map((p) => (
             <li class="flex items-center gap-2"><span class="grid size-6 place-items-center rounded-full bg-brand/20 text-brand"><Icon name="check" class="size-4" /></span>{p}</li>
           ))}
         </ul>
@@ -49,17 +49,15 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
       <div class="relative mx-auto w-full max-w-sm lg:max-w-none">
         <Image src={headshot} alt="Rick Metzler, founder of Dolphin Design Works, in his home office" widths={[400, 640, 900]} sizes="(min-width: 1024px) 40vw, 90vw" class="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-xl" />
         <div class="absolute -bottom-5 right-4 rounded-2xl bg-brand px-5 py-3 text-navy-950 shadow-lg sm:right-8">
-          <p class="font-display text-3xl font-semibold leading-none">35+</p>
-          <p class="text-xs font-bold uppercase tracking-wider">years in IT</p>
+          <p class="font-display text-3xl font-semibold leading-none">{copy.aboutBadgeNumber}</p>
+          <p class="text-xs font-bold uppercase tracking-wider">{copy.aboutBadgeLabel}</p>
         </div>
       </div>
       <div>
         <p class="eyebrow">Who we are</p>
-        <h2 class="section-title mt-2">Hi, I'm Rick Metzler</h2>
+        <h2 class="section-title mt-2">{copy.aboutHeading}</h2>
         <div class="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
-          <p>I'm a Pickerington, Ohio resident where I've lived with my wife and 4 children for over 30 years. With more than 35 years experience as a computer programmer in Central Ohio's IT community, I've built a solid foundation in technology.</p>
-          <p>Back in the mid-2000s, I picked up website building as a hobby—a side interest that grew into something much bigger. Soon, I was crafting professional sites for local churches, nonprofits, and small businesses throughout Ohio.</p>
-          <p>If you're a small business owner, church leader, or nonprofit looking for a website but unsure where to begin, I'd love to chat and explore how I can help bring your vision to life.</p>
+          {copy.aboutParagraphs.map((para) => <p>{para}</p>)}
         </div>
         <a href="#contact" class="mt-8 inline-flex items-center gap-2 font-bold text-accent-ink hover:underline">Let's talk about your project <Icon name="arrow" class="size-5" /></a>
       </div>
@@ -71,8 +69,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="max-w-2xl">
         <p class="eyebrow">Our services</p>
-        <h2 class="section-title mt-2">Web design &amp; hosting services in Central Ohio</h2>
-        <p class="mt-4 text-lg text-fg-muted">From first design to hosting and upkeep, we help Columbus-area small businesses, churches, and nonprofits look great online. Explore our full range of services designed to elevate your brand, enhance user experience, and drive measurable growth.</p>
+        <h2 class="section-title mt-2">{copy.servicesHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{copy.servicesText}</p>
       </div>
       <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
@@ -91,11 +89,11 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Our process</p>
-        <h2 class="section-title mt-2">How we work together</h2>
-        <p class="mt-4 text-lg text-fg-muted">We've streamlined our process to be simple, transparent, and focused on delivering exceptional results that exceed your expectations.</p>
+        <h2 class="section-title mt-2">{copy.processHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{copy.processText}</p>
       </div>
       <ol class="mt-14 grid gap-6 lg:grid-cols-3">
-        {process.map((step, i) => (
+        {copy.processSteps.map((step, i) => (
           <li class="card relative p-7 pt-9">
             <span class="absolute -top-5 left-7 grid size-10 place-items-center rounded-full bg-navy-800 font-display text-lg font-semibold text-white ring-4 ring-bg">{i + 1}</span>
             <div class="flex items-center gap-3">
@@ -118,8 +116,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand">Recent projects</p>
-          <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">Work we're proud of</h2>
-          <p class="mt-4 text-lg text-white/75">Take a look at some of our recent work for small businesses, churches, and nonprofits throughout Central Ohio and beyond.</p>
+          <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">{copy.projectsHeading}</h2>
+          <p class="mt-4 text-lg text-white/75">{copy.projectsText}</p>
         </div>
       </div>
       <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,7 +125,7 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
           <li class={i >= 6 ? 'project-more hidden' : ''}>
             <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
               <div class="overflow-hidden">
-                <Image src={p.image} alt={`Homepage of the ${p.name} website`} widths={[400, 640, 800]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+                <SanityImage image={p.image} alt={`Homepage of the ${p.name} website`} widths={[400, 640, 800]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-105" />
               </div>
               <div class="flex items-center justify-between gap-3 p-5">
                 <div>
@@ -151,8 +149,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Testimonials</p>
-        <h2 class="section-title mt-2">What our clients say</h2>
-        <p class="mt-4 text-lg text-fg-muted">Don't just take our word for it. Here's what small businesses, churches, and nonprofits say about working with Dolphin Design Works.</p>
+        <h2 class="section-title mt-2">{copy.testimonialsHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{copy.testimonialsText}</p>
       </div>
       <ul class="mt-14 columns-1 gap-6 md:columns-2 lg:columns-3">
         {testimonials.map((t) => (
@@ -175,8 +173,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Contact</p>
-        <h2 class="section-title mt-2">Ready to start your project?</h2>
-        <p class="mt-4 text-lg text-fg-muted">Let's discuss how we can help bring your vision to life. Get in touch for a free consultation and detailed project estimate.</p>
+        <h2 class="section-title mt-2">{copy.contactHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{copy.contactText}</p>
       </div>
       <div class="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <ContactForm />
@@ -191,9 +189,9 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
             </ul>
           </div>
           <div class="rounded-2xl bg-navy-800 p-7 text-white">
-            <h3 class="text-2xl font-semibold">Why choose Dolphin Design Works?</h3>
+            <h3 class="text-2xl font-semibold">{copy.whyChooseHeading}</h3>
             <ul class="mt-5 space-y-3">
-              {whyChoose.map((w) => (<li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand text-navy-950"><Icon name="check" class="size-4" /></span>{w}</li>))}
+              {copy.whyChoose.map((w) => (<li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand text-navy-950"><Icon name="check" class="size-4" /></span>{w}</li>))}
             </ul>
           </div>
         </div>

@@ -1,0 +1,27 @@
+---
+// The editing portal. It is a client-side React app, so this page stays static on Cloudflare.
+import AdminStudio from '../../sanity/AdminStudio';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Studio | Dolphin Design Works</title>
+    <style is:global>
+      html, body { margin: 0; height: 100%; background: #fff; }
+    </style>
+    <script is:inline>
+      // A reload on a deep Studio link (/admin/structure/post;abc) lands on the 404 page, which stashes the path here.
+      // Restore it before the Studio starts so it opens the right document.
+      try {
+        var saved = sessionStorage.getItem('ddw-admin-path');
+        if (saved) { sessionStorage.removeItem('ddw-admin-path'); if (saved.indexOf('/admin/') === 0) history.replaceState(null, '', saved); }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <AdminStudio client:only="react" />
+  </body>
+</html>

@@ -1,0 +1,17 @@
+---
+import { imageAttrs, type SanityImage } from '../lib/content';
+interface Props {
+  image: SanityImage;
+  alt?: string;
+  widths: number[];
+  sizes: string;
+  /** Width / height. When set, Sanity crops around the editor's hotspot. */
+  ratio?: number;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+const { image, alt, widths, sizes, ratio, class: className, loading = 'lazy', fetchpriority } = Astro.props;
+const a = imageAttrs(image, widths, ratio);
+---
+<img src={a.src} srcset={a.srcset} sizes={sizes} width={a.width} height={a.height} alt={alt ?? image.alt ?? ''} class={className} loading={loading} fetchpriority={fetchpriority} decoding="async" />

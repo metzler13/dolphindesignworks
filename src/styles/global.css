@@ -88,3 +88,13 @@
 @utility field {
     @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-fg placeholder:text-fg-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
   }
+
+/* Callout boxes from the CMS rich-text editor (see bodyToHtml in src/lib/content.ts). */
+.prose .callout { @apply my-8 rounded-2xl border-l-4 p-5 leading-relaxed; }
+.prose .callout p { @apply m-0; }
+.prose .callout-tip { @apply border-brand bg-brand-soft text-navy-900 dark:bg-brand/15 dark:text-white; }
+.prose .callout-note { @apply border-navy-700 bg-navy-50 text-navy-900 dark:bg-navy-800 dark:text-white; }
+.prose .callout-warning { @apply border-red-600 bg-red-50 text-red-950 dark:bg-red-950/40 dark:text-red-50; }
+.prose figure { @apply my-8; }
+.prose figure img { @apply mx-auto rounded-xl; }
+.prose figcaption { @apply mt-2 text-center text-sm; }

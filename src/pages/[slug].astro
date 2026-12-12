@@ -1,84 +1,72 @@
 ---
 // Posts and standalone pages both lived at the site root on WordPress (/my-post/), so one route serves both.
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import { site } from '../data/site';
+import SanityImage from '../components/SanityImage.astro';
+import { getAllEntries, getPosts, getSite, bodyToHtml, ogImageUrl, type Entry } from '../lib/content';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
-  const pages = await getCollection('pages');
-  return [
-    ...posts.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'post' as const, entry } })),
-    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry } })),
-  ];
+  const entries = await getAllEntries();
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
 }
-type Props =
-  | { kind: 'post'; entry: CollectionEntry<'blog'> }
-  | { kind: 'page'; entry: CollectionEntry<'pages'> };
+interface Props { entry: Entry }
 
-const { kind, entry } = Astro.props;
-const { Content } = await render(entry);
+const { entry } = Astro.props;
+const site = await getSite();
+const isPost = entry.kind === 'post';
+const html = bodyToHtml(entry.body);
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const url = new URL(`/${entry.slug}/`, site.url).toString();
 
-let related: CollectionEntry<'blog'>[] = [];
+let related: Awaited<ReturnType<typeof getPosts>> = [];
 let ogImage: string | undefined;
 let jsonLd: Record<string, unknown> | Record<string, unknown>[] | undefined;
-if (kind === 'post') {
-  const d = entry.data;
-  related = (await getCollection('blog', (p) => !p.data.draft && p.id !== entry.id))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .slice(0, 2);
-  if (d.heroImage) {
-    const { getImage } = await import('astro:assets');
-    ogImage = (await getImage({ src: d.heroImage, width: 1200, format: 'jpg' })).src;
-  }
-  jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: d.title,
-    description: d.description,
-    datePublished: d.pubDate.toISOString(),
-    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
-    author: { '@type': 'Person', name: site.owner },
-    publisher: { '@id': `${site.url}/#organization` },
-    mainEntityOfPage: new URL(`/${entry.id}/`, site.url).toString(),
-    ...(ogImage ? { image: new URL(ogImage, site.url).toString() } : {}),
-  };
-  jsonLd = [jsonLd, {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'Articles', item: `${site.url}/blog-articles/` },
-      { '@type': 'ListItem', position: 3, name: d.title, item: new URL(`/${entry.id}/`, site.url).toString() },
-    ],
-  }];
+if (isPost && entry.pubDate) {
+  related = (await getPosts()).filter((p) => p.slug !== entry.slug).slice(0, 2);
+  if (entry.heroImage?.asset) ogImage = ogImageUrl(entry.heroImage);
+  jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: entry.title,
+      description: entry.description,
+      datePublished: entry.pubDate.toISOString(),
+      dateModified: (entry.updatedDate ?? entry.pubDate).toISOString(),
+      author: { '@type': 'Person', name: site.owner },
+      publisher: { '@id': `${site.url}/#organization` },
+      mainEntityOfPage: url,
+      ...(ogImage ? { image: ogImage } : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: `${site.url}/blog-articles/` },
+        { '@type': 'ListItem', position: 3, name: entry.title, item: url },
+      ],
+    },
+  ];
 }
 const withBrand = (t: string) => (`${t} | ${site.name}`.length <= 60 ? `${t} | ${site.name}` : t);
-const title = kind === 'post'
-  ? withBrand(entry.data.title)
-  : (entry.data as CollectionEntry<'pages'>['data']).seoTitle ?? `${entry.data.title} | ${site.name}`;
+const title = isPost ? withBrand(entry.title) : entry.seoTitle ?? `${entry.title} | ${site.name}`;
 ---
-<BaseLayout title={title} description={entry.data.description} image={ogImage} type={kind === 'post' ? 'article' : 'website'} jsonLd={jsonLd}>
-  {kind === 'post' ? (
+<BaseLayout title={title} description={entry.description} image={ogImage} type={isPost ? 'article' : 'website'} jsonLd={jsonLd}>
+  {isPost && entry.pubDate ? (
     <article>
       <header class="bg-navy-900 pb-32 pt-14 text-white sm:pt-20">
         <div class="container-x max-w-3xl">
           <a href="/blog-articles/" class="text-sm font-semibold text-white/70 hover:text-brand">← All articles</a>
-          <p class="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-brand">{entry.data.categories.join(' · ')}</p>
-          <h1 class="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{entry.data.title}</h1>
-          <p class="mt-5 text-white/70">By {site.owner} · <time datetime={entry.data.pubDate.toISOString()}>{fmt(entry.data.pubDate)}</time></p>
+          <p class="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-brand">{entry.categories.join(' · ')}</p>
+          <h1 class="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{entry.title}</h1>
+          <p class="mt-5 text-white/70">By {site.owner} · <time datetime={entry.pubDate.toISOString()}>{fmt(entry.pubDate)}</time></p>
         </div>
       </header>
       <div class="container-x max-w-3xl">
-        {entry.data.heroImage && (
-          <Image src={entry.data.heroImage} alt={entry.data.heroAlt ?? ''} widths={[640, 960, 1400]} sizes="(min-width: 768px) 720px, 92vw" class="-mt-24 aspect-[16/9] w-full rounded-2xl object-cover shadow-2xl" loading="eager" />
+        {entry.heroImage?.asset && (
+          <SanityImage image={entry.heroImage} alt={entry.heroImage.alt ?? ''} ratio={16 / 9} widths={[640, 960, 1400]} sizes="(min-width: 768px) 720px, 92vw" class="-mt-24 aspect-[16/9] w-full rounded-2xl object-cover shadow-2xl" loading="eager" />
         )}
-        <div class="prose prose-lg prose-slate dark:prose-invert prose-headings:font-display prose-headings:font-semibold prose-headings:text-navy-800 dark:prose-headings:text-white prose-a:text-accent-ink mx-auto py-12">
-          <Content />
-        </div>
+        <div class="prose prose-lg prose-slate dark:prose-invert prose-headings:font-display prose-headings:font-semibold prose-headings:text-navy-800 dark:prose-headings:text-white prose-a:text-accent-ink mx-auto py-12" set:html={html} />
         <aside class="mb-16 rounded-2xl bg-navy-800 p-8 text-white sm:p-10">
           <h2 class="text-2xl font-semibold">Need help with your website?</h2>
           <p class="mt-2 text-white/80">Get a free consultation and a detailed project estimate from a local Ohio web designer.</p>
@@ -96,10 +84,8 @@ const title = kind === 'post'
     </article>
   ) : (
     <article class="container-x max-w-3xl py-16 sm:py-20">
-      <h1 class="section-title !text-4xl sm:!text-5xl">{entry.data.title}</h1>
-      <div class="prose prose-slate dark:prose-invert prose-headings:font-display prose-headings:text-navy-800 dark:prose-headings:text-white prose-a:text-accent-ink mt-8 max-w-none">
-        <Content />
-      </div>
+      <h1 class="section-title !text-4xl sm:!text-5xl">{entry.title}</h1>
+      <div class="prose prose-slate dark:prose-invert prose-headings:font-display prose-headings:text-navy-800 dark:prose-headings:text-white prose-a:text-accent-ink mt-8 max-w-none" set:html={html} />
     </article>
   )}
 </BaseLayout>

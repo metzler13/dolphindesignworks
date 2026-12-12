@@ -2,41 +2,31 @@
 
 The static [Astro](https://astro.build) rebuild of dolphindesignworks.com, migrated from WordPress/Divi.
 
+## Content lives in Sanity
+
+All editable content is in [Sanity](https://www.sanity.io) (project `czzrr1nb`, dataset `production`) and is edited at **https://dolphindesignworks.com/admin/**. Publishing in the Studio fires a webhook that triggers a Cloudflare rebuild, and the change is live in about a minute.
+
+| In the Studio            | What it controls                                                        |
+| ------------------------ | ----------------------------------------------------------------------- |
+| Site settings            | Business details, homepage hero/about/section text, process steps, SEO  |
+| Blog post                | Articles at `/<slug>/`, listed on `/blog-articles/` and in the RSS feed |
+| Standalone page          | Privacy Policy, Terms of Service (also served at `/<slug>/`)            |
+| Service / Portfolio project / Testimonial | Homepage cards, ordered by the "Display order" number |
+
+Still in code: `src/data/site.ts` (site URL, Web3Forms key, analytics IDs, nav anchors), the hero and about photos, logos, and layout (`src/pages/index.astro`, `src/styles/global.css`).
+
+- `src/lib/content.ts` is the only file that queries Sanity. If "Site settings" has not been published, the build fails on purpose so a broken deploy never replaces the live site.
+- `src/sanity/schemaTypes/` defines the content types. `sanity.config.ts` configures the Studio, which is a client-side React page (`src/pages/admin/`) so the site stays static.
+- `scripts/import-to-sanity.mjs` is the one-time import of the original content (`npm run import:sanity -- --dry-run` to test).
+
 ## Commands
 
 | Command           | What it does                                |
 | ----------------- | ------------------------------------------- |
 | `npm install`     | Install dependencies (Node 22+)             |
-| `npm run dev`     | Local dev server at http://localhost:4321   |
-| `npm run build`   | Build the static site into `dist/`          |
+| `npm run dev`     | Local dev server at http://localhost:4321 (Studio at /admin/) |
+| `npm run build`   | Build the static site into `dist/` (reads content from Sanity) |
 | `npm run preview` | Serve the built site locally                |
-
-## Where things live
-
-- `src/data/site.ts`: contact details, services, process steps, projects, testimonials and analytics IDs. Most homepage text edits go here.
-- `src/content/blog/*.md`: blog posts. Each one is served at `/<file-name>/`, the same URLs WordPress used.
-- `src/content/pages/*.md`: Privacy Policy and Terms of Service.
-- `src/assets/uploads/`: images. Astro resizes and converts them to WebP at build time.
-- `src/pages/index.astro`: homepage layout. `src/styles/global.css`: brand colors and fonts.
-
-## Add a blog post
-
-Create `src/content/blog/my-new-post.md`:
-
-```md
----
-title: "My New Post"
-description: "One or two sentences for Google and social previews."
-pubDate: 2026-12-01
-heroImage: ../../assets/uploads/my-image.png
-heroAlt: "What the image shows"
-categories: ["Local Web Design Services"]
----
-
-Post text in Markdown…
-```
-
-Set `draft: true` to hide a post. Commit and push, and the host rebuilds the site.
 
 ## Deploying
 

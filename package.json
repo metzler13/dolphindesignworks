@@ -7,22 +7,40 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "import:sanity": "node scripts/import-to-sanity.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/nunito": "^5.3.0",
     "@fontsource-variable/oswald": "^5.3.0",
+    "@portabletext/to-html": "^6.0.0",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^7.0.0",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@portabletext/block-tools": "^6.0.11",
+    "@sanity/schema": "^7.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.2.0",
+    "marked": "^18.4.1",
+    "marked-smartypants": "^1.1.12",
     "turndown": "^7.2.5",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.168.0",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=22"
