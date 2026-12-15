@@ -1,5 +1,5 @@
 // Cloudflare Worker that runs the site and the EmDash admin.
-// The first deploy creates the D1 database and R2 bucket named below; later deploys reuse them.
+// The D1 database is created on first deploy; the R2 bucket was created in the dashboard.
 import { bindings, defineConfig, exports, triggers } from 'cf/config';
 
 export default defineConfig({
@@ -15,6 +15,9 @@ export default defineConfig({
       MEDIA: bindings.r2({ name: 'dolphindesignworks-media' }),
       EMDASH_ROOMS: bindings.durableObject({ worker: 'dolphindesignworks', exportName: 'EmDashRoom' }),
       IMAGES: bindings.images(),
+      // Astro sessions. Pinned to the namespace the first deploy created (dolphindesignworks-session),
+      // because KV namespaces are matched by ID, not name, and a second create would fail.
+      SESSION: bindings.kv({ id: '3731376447d945deba31421541fc5f42' }),
     },
     exports: {
       EmDashRoom: exports.durableObject({ storage: 'sqlite' }),
