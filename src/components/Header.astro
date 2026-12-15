@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/uploads/2025-09-ddw-logo-white.png';
 import { nav, site } from '../data/site';
+import type { Contact } from '../lib/cms';
+interface Props { contact: Contact }
+const { contact } = Astro.props;
 ---
 <header class="sticky top-0 z-40 border-b border-white/10 bg-navy-900 text-white">
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-navy-900">Skip to content</a>
@@ -18,8 +21,8 @@ import { nav, site } from '../data/site';
       </ul>
     </nav>
     <div class="flex items-center gap-3">
-      <a href={site.phoneHref} class="hidden items-center gap-2 text-sm font-semibold text-white/85 hover:text-white xl:flex">
-        <Icon name="phone" class="size-4 text-brand" /> {site.phone}
+      <a href={contact.phoneHref} class="hidden items-center gap-2 text-sm font-semibold text-white/85 hover:text-white xl:flex">
+        <Icon name="phone" class="size-4 text-brand" /> {contact.phone}
       </a>
       <a href="/#contact" class="btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">Get a Quote</a>
       <button type="button" id="menu-btn" class="rounded-lg p-2 lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">

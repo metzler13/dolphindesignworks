@@ -1,33 +1,44 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import cloudflare from '@astrojs/cloudflare';
+import { cacheCloudflare } from '@astrojs/cloudflare/cache';
+import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import fs from 'node:fs';
+import emdash from 'emdash/astro';
+import { d1, r2 } from '@emdash-cms/cloudflare';
 
-// Last-modified dates for the sitemap: Markdown pages use their frontmatter date, other pages the build date.
-const postDates = Object.fromEntries(
-  ['blog', 'pages'].flatMap((dir) =>
-    fs.readdirSync(`./src/content/${dir}`).filter((f) => /\.mdx?$/.test(f)).map((f) => {
-      const src = fs.readFileSync(`./src/content/${dir}/${f}`, 'utf8');
-      const date = src.match(/^updatedDate:\s*(\S+)/m)?.[1] ?? src.match(/^pubDate:\s*(\S+)/m)?.[1];
-      return [`/${f.replace(/\.mdx?$/, '')}/`, date];
-    }),
-  ),
-);
-const buildDate = new Date().toISOString();
+// Content (posts, pages, homepage text, projects, testimonials) lives in EmDash:
+// edit it at /_emdash/admin/. Pages are rendered by a Cloudflare Worker from the D1 database,
+// with Cloudflare's edge cache in front so visitors still get cached pages.
+const publicPage = { maxAge: 300, swr: 86400 };
 
 export default defineConfig({
   site: 'https://dolphindesignworks.com',
-  // WordPress served every URL with a trailing slash; keep them identical.
-  trailingSlash: 'always',
-  integrations: [mdx(), sitemap({
-      filter: (page) => !page.includes('/thanks/'),
-      serialize(item) {
-        const date = postDates[new URL(item.url).pathname];
-        item.lastmod = date ? new Date(date).toISOString() : buildDate;
-        return item;
-      },
-    })],
+  // WordPress served every URL with a trailing slash. EmDash's admin API doesn't use them, so Astro
+  // accepts both and src/middleware.ts redirects public pages to the trailing-slash URL.
+  trailingSlash: 'ignore',
+  output: 'server',
+  adapter: cloudflare(),
+  cache: { provider: cacheCloudflare() },
+  // Public routes only. Never add a rule that matches /_emdash/ (the admin and its API).
+  routeRules: {
+    '/': publicPage,
+    '/blog-articles': publicPage,
+    '/rss.xml': publicPage,
+    '/sitemap.xml': publicPage,
+    '/[slug]': publicPage,
+  },
+  integrations: [
+    react(), // EmDash's admin is a React app
+    mdx(),
+    emdash({
+      database: d1({ binding: 'DB', session: 'auto', coalesce: true }),
+      storage: r2({ binding: 'MEDIA' }),
+      // Editor toolbar loads in the browser, so it still works on cached pages.
+      toolbar: 'client',
+    }),
+  ],
   vite: { plugins: [tailwindcss()] },
+  devToolbar: { enabled: false },
 });

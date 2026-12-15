@@ -5,3 +5,8 @@ dist/
 .DS_Store
 *.zip
 .wrangler/
+data.db*
+uploads/
+.cloudflare/
+emdash-env.d.ts
+.dev.vars

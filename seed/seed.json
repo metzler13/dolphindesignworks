@@ -1,0 +1,4003 @@
+{
+  "$schema": "https://emdashcms.com/seed.schema.json",
+  "version": "1",
+  "defaultLocale": "en",
+  "meta": {
+    "name": "Dolphin Design Works",
+    "description": "Homepage text, projects, testimonials, blog posts and pages from the current dolphindesignworks.com.",
+    "author": "Dolphin Design Works"
+  },
+  "settings": {
+    "title": "Dolphin Design Works",
+    "tagline": "Affordable web design for Central Ohio small businesses",
+    "url": "https://dolphindesignworks.com",
+    "timezone": "America/New_York",
+    "dateFormat": "MMMM d, yyyy",
+    "social": {
+      "facebook": "dolphindesign"
+    }
+  },
+  "collections": [
+    {
+      "slug": "homepage",
+      "label": "Homepage & contact",
+      "labelSingular": "Homepage",
+      "description": "All homepage text and your contact details. There is one entry: edit it, then Publish.",
+      "icon": "house",
+      "sortOrder": 0,
+      "routable": false,
+      "supports": [
+        "drafts",
+        "revisions",
+        "no-scheduling"
+      ],
+      "titleField": "title",
+      "admin": {
+        "quickCreate": false
+      },
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Internal name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "hero_eyebrow",
+          "label": "Hero: small line above the headline",
+          "type": "string"
+        },
+        {
+          "slug": "hero_highlight",
+          "label": "Hero: orange word",
+          "type": "string"
+        },
+        {
+          "slug": "hero_title",
+          "label": "Hero: headline",
+          "type": "string"
+        },
+        {
+          "slug": "hero_subtitle",
+          "label": "Hero: headline second line",
+          "type": "string"
+        },
+        {
+          "slug": "hero_intro",
+          "label": "Hero: intro paragraph",
+          "type": "text"
+        },
+        {
+          "slug": "hero_points",
+          "label": "Hero: check-mark points",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 6,
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "Point",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "about_heading",
+          "label": "About: heading",
+          "type": "string"
+        },
+        {
+          "slug": "about_text",
+          "label": "About: text (blank line between paragraphs)",
+          "type": "text"
+        },
+        {
+          "slug": "services_heading",
+          "label": "Services: heading",
+          "type": "string"
+        },
+        {
+          "slug": "services_intro",
+          "label": "Services: intro",
+          "type": "text"
+        },
+        {
+          "slug": "services",
+          "label": "Services",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 12,
+            "subFields": [
+              {
+                "slug": "icon",
+                "label": "Icon",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "code",
+                  "layout",
+                  "gem",
+                  "cart",
+                  "cloud",
+                  "chart",
+                  "pencil",
+                  "network",
+                  "rocket"
+                ]
+              },
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Description",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "process_heading",
+          "label": "Process: heading",
+          "type": "string"
+        },
+        {
+          "slug": "process_intro",
+          "label": "Process: intro",
+          "type": "text"
+        },
+        {
+          "slug": "process",
+          "label": "Process steps",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 6,
+            "subFields": [
+              {
+                "slug": "icon",
+                "label": "Icon",
+                "type": "select",
+                "required": true,
+                "options": [
+                  "code",
+                  "layout",
+                  "gem",
+                  "cart",
+                  "cloud",
+                  "chart",
+                  "pencil",
+                  "network",
+                  "rocket"
+                ]
+              },
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "text",
+                "label": "Description",
+                "type": "text",
+                "required": true
+              },
+              {
+                "slug": "points",
+                "label": "Check-mark points (one per line)",
+                "type": "text"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "projects_heading",
+          "label": "Projects: heading",
+          "type": "string"
+        },
+        {
+          "slug": "projects_intro",
+          "label": "Projects: intro",
+          "type": "text"
+        },
+        {
+          "slug": "testimonials_heading",
+          "label": "Testimonials: heading",
+          "type": "string"
+        },
+        {
+          "slug": "testimonials_intro",
+          "label": "Testimonials: intro",
+          "type": "text"
+        },
+        {
+          "slug": "contact_heading",
+          "label": "Contact: heading",
+          "type": "string"
+        },
+        {
+          "slug": "contact_intro",
+          "label": "Contact: intro",
+          "type": "text"
+        },
+        {
+          "slug": "why_choose",
+          "label": "Contact: \"Why choose us\" points",
+          "type": "repeater",
+          "validation": {
+            "maxItems": 8,
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "Point",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "phone",
+          "label": "Phone",
+          "type": "string"
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string"
+        },
+        {
+          "slug": "service_area",
+          "label": "Service area line",
+          "type": "string"
+        },
+        {
+          "slug": "facebook_url",
+          "label": "Facebook page URL",
+          "type": "url"
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "description": "Portfolio items shown in \"Work we're proud of\". Lower order numbers show first.",
+      "icon": "briefcase",
+      "sortOrder": 1,
+      "routable": false,
+      "supports": [
+        "drafts",
+        "no-scheduling"
+      ],
+      "titleField": "name",
+      "admin": {
+        "listColumns": [
+          "domain",
+          "sort_order"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "domain",
+          "label": "Website address (no https://)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "screenshot",
+          "label": "Screenshot",
+          "type": "image"
+        },
+        {
+          "slug": "sort_order",
+          "label": "Order",
+          "type": "integer",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "slug": "testimonials",
+      "label": "Testimonials",
+      "labelSingular": "Testimonial",
+      "description": "Client quotes shown on the homepage. Lower order numbers show first.",
+      "icon": "quotes",
+      "sortOrder": 2,
+      "routable": false,
+      "supports": [
+        "drafts",
+        "no-scheduling"
+      ],
+      "titleField": "name",
+      "admin": {
+        "listColumns": [
+          "role",
+          "sort_order"
+        ]
+      },
+      "fields": [
+        {
+          "slug": "name",
+          "label": "Name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "role",
+          "label": "Role / business",
+          "type": "string"
+        },
+        {
+          "slug": "quote",
+          "label": "Quote",
+          "type": "text",
+          "required": true
+        },
+        {
+          "slug": "sort_order",
+          "label": "Order",
+          "type": "integer",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Blog posts",
+      "labelSingular": "Post",
+      "icon": "article",
+      "sortOrder": 3,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/{slug}/",
+      "titleField": "title",
+      "dateField": "post_date",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Summary (shown on cards and in search results)",
+          "type": "text",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "post_date",
+          "label": "Publish date",
+          "type": "datetime",
+          "indexed": true
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured image",
+          "type": "image"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "icon": "file-text",
+      "sortOrder": 4,
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "urlPattern": "/{slug}/",
+      "titleField": "title",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "searchable": true
+        },
+        {
+          "slug": "description",
+          "label": "Summary (for search results)",
+          "type": "text",
+          "searchable": true
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "searchable": true
+        }
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "name": "category",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "hierarchical": true,
+      "collections": [
+        "posts"
+      ],
+      "terms": [
+        {
+          "slug": "local-web-design-services",
+          "label": "Local Web Design Services"
+        },
+        {
+          "slug": "small-business-online-presence",
+          "label": "Small Business Online Presence"
+        },
+        {
+          "slug": "website-management-and-maintenance",
+          "label": "Website Management & Maintenance"
+        }
+      ]
+    }
+  ],
+  "content": {
+    "homepage": [
+      {
+        "id": "homepage",
+        "slug": "home",
+        "status": "published",
+        "data": {
+          "title": "Homepage",
+          "hero_eyebrow": "More than 20 years of experience",
+          "hero_highlight": "Affordable",
+          "hero_title": "Web Design",
+          "hero_subtitle": "for Central Ohio Small Businesses",
+          "hero_intro": "We craft beautiful, professional websites tailored for small businesses, churches, and nonprofits in Columbus and across Central Ohio. Get online with a stunning website that fits your budget and goals perfectly.",
+          "hero_points": [
+            {
+              "label": "Local Ohio Business"
+            },
+            {
+              "label": "Daily Website Backup"
+            },
+            {
+              "label": "Web Hosting Services"
+            }
+          ],
+          "about_heading": "Hi, I'm Rick Metzler",
+          "about_text": "I'm a Pickerington, Ohio resident where I've lived with my wife and 4 children for over 30 years. With more than 35 years experience as a computer programmer in Central Ohio's IT community, I've built a solid foundation in technology.\n\nBack in the mid-2000s, I picked up website building as a hobby—a side interest that grew into something much bigger. Soon, I was crafting professional sites for local churches, nonprofits, and small businesses throughout Ohio.\n\nIf you're a small business owner, church leader, or nonprofit looking for a website but unsure where to begin, I'd love to chat and explore how I can help bring your vision to life.",
+          "services_heading": "Web design & hosting services in Central Ohio",
+          "services_intro": "From first design to hosting and upkeep, we help Columbus-area small businesses, churches, and nonprofits look great online. Explore our full range of services designed to elevate your brand, enhance user experience, and drive measurable growth.",
+          "services": [
+            {
+              "icon": "code",
+              "title": "Web development",
+              "text": "Build responsive, fast, and modern websites that turn visitors into customers."
+            },
+            {
+              "icon": "layout",
+              "title": "UI/UX design",
+              "text": "We craft intuitive, human-centered interfaces that make every click feel natural."
+            },
+            {
+              "icon": "gem",
+              "title": "Branding",
+              "text": "Define your visual identity with design that connects emotionally and communicates clearly."
+            },
+            {
+              "icon": "cart",
+              "title": "E-commerce solutions",
+              "text": "We craft intuitive, human-centered interfaces that make every click feel natural."
+            },
+            {
+              "icon": "cloud",
+              "title": "Cloud hosting",
+              "text": "Reliable, scalable, and lightning-fast — keep your business online, always."
+            },
+            {
+              "icon": "chart",
+              "title": "SEO optimization",
+              "text": "Boost visibility, climb rankings, and drive targeted traffic to your site."
+            }
+          ],
+          "process_heading": "How we work together",
+          "process_intro": "We've streamlined our process to be simple, transparent, and focused on delivering exceptional results that exceed your expectations.",
+          "process": [
+            {
+              "icon": "pencil",
+              "title": "Planning",
+              "text": "Based on our planning discussion, we will provide you with a detailed estimate for your review, ensuring that both parties are aligned with the desired project scope and timeline.",
+              "points": "Project Consultation\nClear Scope Definition\nRequirements Gathering"
+            },
+            {
+              "icon": "network",
+              "title": "Design & Development",
+              "text": "I will craft your custom website with modern design principles, ensuring it's both beautiful and functional across all devices and browsers.",
+              "points": "Custom Responsive Design\nModern User Interface\nPerformance Optimization"
+            },
+            {
+              "icon": "rocket",
+              "title": "Launch & Support",
+              "text": "We handle the complete launch process and provide ongoing support to ensure your website continues to serve your business goals effectively.",
+              "points": "Domain & Hosting Setup\nOngoing Maintenance\nTechnical Support"
+            }
+          ],
+          "projects_heading": "Work we're proud of",
+          "projects_intro": "Take a look at some of our recent work for small businesses, churches, and nonprofits throughout Central Ohio and beyond.",
+          "testimonials_heading": "What our clients say",
+          "testimonials_intro": "Don't just take our word for it. Here's what small businesses, churches, and nonprofits say about working with Dolphin Design Works.",
+          "contact_heading": "Ready to start your project?",
+          "contact_intro": "Let's discuss how we can help bring your vision to life. Get in touch for a free consultation and detailed project estimate.",
+          "why_choose": [
+            {
+              "label": "Free Consultation"
+            },
+            {
+              "label": "Transparent, Affordable Pricing"
+            },
+            {
+              "label": "Local Ohio Business"
+            },
+            {
+              "label": "Ongoing Support"
+            }
+          ],
+          "phone": "614.524.4430",
+          "email": "rick@dolphindesignworks.com",
+          "location": "Pickerington, Ohio",
+          "service_area": "Serving Columbus & Central Ohio",
+          "facebook_url": "https://facebook.com/dolphindesign"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "id": "project-pluggedin-study",
+        "slug": "plugged-in-study",
+        "status": "published",
+        "data": {
+          "name": "Plugged In Study",
+          "domain": "pluggedin.study",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-pluggedin-study.webp",
+              "alt": "Homepage of the Plugged In Study website",
+              "filename": "project-pluggedin-study.webp"
+            }
+          },
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "project-videogamemissions-com",
+        "slug": "video-game-missions",
+        "status": "published",
+        "data": {
+          "name": "Video Game Missions",
+          "domain": "videogamemissions.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-videogamemissions-com.webp",
+              "alt": "Homepage of the Video Game Missions website",
+              "filename": "project-videogamemissions-com.webp"
+            }
+          },
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "project-pnrc-miami",
+        "slug": "joint-pediatric-nephrology-meeting",
+        "status": "published",
+        "data": {
+          "name": "Joint Pediatric Nephrology Meeting",
+          "domain": "pnrc.miami",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-pnrc-miami.webp",
+              "alt": "Homepage of the Joint Pediatric Nephrology Meeting website",
+              "filename": "project-pnrc-miami.webp"
+            }
+          },
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "project-emraxxservices-com",
+        "slug": "emraxx-services-llc",
+        "status": "published",
+        "data": {
+          "name": "Emraxx Services, LLC",
+          "domain": "emraxxservices.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-emraxxservices-com.webp",
+              "alt": "Homepage of the Emraxx Services, LLC website",
+              "filename": "project-emraxxservices-com.webp"
+            }
+          },
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "project-forwardfinancialgroup-com",
+        "slug": "forward-financial-group",
+        "status": "published",
+        "data": {
+          "name": "Forward Financial Group",
+          "domain": "forwardfinancialgroup.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-forwardfinancialgroup-com.webp",
+              "alt": "Homepage of the Forward Financial Group website",
+              "filename": "project-forwardfinancialgroup-com.webp"
+            }
+          },
+          "sort_order": 50
+        }
+      },
+      {
+        "id": "project-stjohnslinnville-org",
+        "slug": "st-john-s-lutheran",
+        "status": "published",
+        "data": {
+          "name": "St John's Lutheran",
+          "domain": "stjohnslinnville.org",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-stjohnslinnville-org.webp",
+              "alt": "Homepage of the St John's Lutheran website",
+              "filename": "project-stjohnslinnville-org.webp"
+            }
+          },
+          "sort_order": 60
+        }
+      },
+      {
+        "id": "project-vschoa-com",
+        "slug": "villages-at-sycamore-creek-hoa",
+        "status": "published",
+        "data": {
+          "name": "Villages at Sycamore Creek HOA",
+          "domain": "vschoa.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-vschoa-com.webp",
+              "alt": "Homepage of the Villages at Sycamore Creek HOA website",
+              "filename": "project-vschoa-com.webp"
+            }
+          },
+          "sort_order": 70
+        }
+      },
+      {
+        "id": "project-xtremelimo-com",
+        "slug": "xtreme-limo-llc",
+        "status": "published",
+        "data": {
+          "name": "Xtreme Limo, LLC",
+          "domain": "xtremelimo.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-xtremelimo-com.webp",
+              "alt": "Homepage of the Xtreme Limo, LLC website",
+              "filename": "project-xtremelimo-com.webp"
+            }
+          },
+          "sort_order": 80
+        }
+      },
+      {
+        "id": "project-completelycleancarpet-com",
+        "slug": "completely-clean",
+        "status": "published",
+        "data": {
+          "name": "Completely Clean",
+          "domain": "completelycleancarpet.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-completelycleancarpet-com.webp",
+              "alt": "Homepage of the Completely Clean website",
+              "filename": "project-completelycleancarpet-com.webp"
+            }
+          },
+          "sort_order": 90
+        }
+      },
+      {
+        "id": "project-raybarco-com",
+        "slug": "ray-bar-co",
+        "status": "published",
+        "data": {
+          "name": "Ray Bar Co.",
+          "domain": "raybarco.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-raybarco-com.webp",
+              "alt": "Homepage of the Ray Bar Co. website",
+              "filename": "project-raybarco-com.webp"
+            }
+          },
+          "sort_order": 100
+        }
+      },
+      {
+        "id": "project-jlawncareinc-com",
+        "slug": "j-s-lawn-care",
+        "status": "published",
+        "data": {
+          "name": "J's Lawn Care",
+          "domain": "jlawncareinc.com",
+          "screenshot": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-jlawncareinc-com.webp",
+              "alt": "Homepage of the J's Lawn Care website",
+              "filename": "project-jlawncareinc-com.webp"
+            }
+          },
+          "sort_order": 110
+        }
+      }
+    ],
+    "testimonials": [
+      {
+        "id": "testimonial-joel-beyer",
+        "slug": "joel-beyer",
+        "status": "published",
+        "data": {
+          "name": "Joel Beyer",
+          "role": "Forward Financial Group",
+          "quote": "Our company had a great experience working with Dolphin Design Works. Rick provided a prompt and detailed estimate of work, which we believed was fairly priced. Although our own content creation and review process took longer than expected, the team at Dolphin Design was very patient with us. Whenever we requested updates during development, they were completed within a day. We appreciated that they allowed us to pay half upfront and half upon completion of the project. We are pleased with the finished website, and would highly recommend Dolphin Design Works to anyone in need of professional web design services.",
+          "sort_order": 10
+        }
+      },
+      {
+        "id": "testimonial-rick-epling",
+        "slug": "rick-epling",
+        "status": "published",
+        "data": {
+          "name": "Rick Epling",
+          "role": "Owner, Completely Clean Carpet",
+          "quote": "Rick with Dolphin Design Works is great to work with! He helped bring our business website up to par, and has great patience and pride in what he does.",
+          "sort_order": 20
+        }
+      },
+      {
+        "id": "testimonial-fernando-crosa",
+        "slug": "fernando-crosa",
+        "status": "published",
+        "data": {
+          "name": "Fernando Crosa",
+          "role": "Owner, Xtreme Limo Columbus",
+          "quote": "I have used Rick at Dolphin Design Works for multiple website projects, and my expectations for every step of our work together were exceeded. Unlike prior experiences with programmers, Rick is quick to respond to my requests. His quotes are fair, and the end product offered a level of creativity that I didn’t possess. I thoroughly enjoyed working with the folks at Dolphin Design Works.",
+          "sort_order": 30
+        }
+      },
+      {
+        "id": "testimonial-corinna-bowers",
+        "slug": "corinna-bowers",
+        "status": "published",
+        "data": {
+          "name": "Corinna Bowers",
+          "role": "Executive Director, Pediatric Nephrology Research Consortium",
+          "quote": "Working with Rick/Dolphin Design is like sitting down for coffee with a best friend you haven’t seen in years; you just know that they “get you”. He asks the right questions, and professionally challenges your preconceived ideas all with the goal to make your website look and function as it should.",
+          "sort_order": 40
+        }
+      },
+      {
+        "id": "testimonial-glenn-mellott",
+        "slug": "glenn-mellott",
+        "status": "published",
+        "data": {
+          "name": "Glenn Mellott",
+          "role": "Pastor, St. John's Free Lutheran Church - Newark, OH",
+          "quote": "Working with Rick Metzler at Dolphin Design Works was as good as it gets when it comes to web designing. He was fast at building and responsive when I had questions. His solutions were refreshingly simple and creative. We had a web-site built and running in an unbelievably short amount of time. Rick is professional, personable, and will also work at your pace. I would recommend Dolphin Design Works to anyone looking for professional experience and a quality product.",
+          "sort_order": 50
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": "post-building-a-professional-small-business-website-in-ohio",
+        "slug": "building-a-professional-small-business-website-in-ohio",
+        "status": "published",
+        "data": {
+          "title": "Building a Professional Small Business Website in Ohio",
+          "description": "Nearly 40% of Ohio consumers search online before visiting a local business. Here is what a professional small business website in Ohio needs to win them.",
+          "post_date": "2026-04-13T00:00:00.000Z",
+          "featured_image": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-building-a-professional-small-business-website-in-ohio.webp",
+              "alt": "building a professional small business website in ohio",
+              "filename": "post-building-a-professional-small-business-website-in-ohio.webp"
+            }
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k0",
+                  "text": "Nearly 40% of Ohio consumers search online for a local business before visiting. If your company lacks a website, you are invisible to them. A professional small business website Ohio residents trust is no longer optional. It is your digital storefront in a state where local connection matters.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2",
+                  "text": "The Ohio Market Demands a Local Online Presence",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4",
+                  "text": "Ohio's economy thrives on community networks. People prefer to support businesses they know. Your website must speak directly to neighbors in Columbus, Cleveland, or Cincinnati. A generic online template fails to capture this local trust.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6",
+                  "text": "An effective Ohio small business online presence starts with understanding regional needs. It should feature local testimonials, service area details, and content relevant to Ohio seasons and events. This approach turns casual browsers into loyal customers.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8",
+                  "text": "Many owners consider a basic Ohio website builder for small business. These tools offer speed but often lack local flair. Customization is crucial for standing out in a crowded market. Your site must reflect Ohio's unique business culture.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kb",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka",
+                  "text": "Essential Components for Your Ohio Business Website",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kd",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc",
+                  "text": "Every successful site has clear goals. For an Ohio small business website, those goals include generating leads, building trust, and providing information. The design and structure must support these aims directly.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kf",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ke",
+                  "text": "Professional Design That Converts",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kh",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kg",
+                  "text": "Visitors judge your credibility in seconds. Quality small business web design Ohio firms provide balances aesthetics with function. A clean layout, easy navigation, and fast loading times are non-negotiable. Your site should work perfectly on phones and tablets.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kj",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ki",
+                  "text": "Ohio small business web development goes beyond looks. It involves creating a secure, scalable foundation. This ensures your site can grow with your business, whether you add ecommerce or a booking system later.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kl",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kk",
+                  "text": "Visibility Through Local SEO",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kn",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "km",
+                  "text": "What good is a website if no one finds it? Ohio small business SEO targets customers in your city and surrounding counties. This involves optimizing your content for local search terms, claiming your Google Business Profile, and building local citations.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kp",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ko",
+                  "text": "Proper SEO ensures your Ohio local business website appears when someone types \"plumber near Dayton\" or \"bakery in Toledo.\" It connects your digital effort to physical foot traffic.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kr",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kq",
+                  "text": "Selecting Your Website Foundation in Ohio",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kt",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ks",
+                  "text": "Your choice of platform and support affects your site's performance and cost. You have several paths, each with different implications for control and growth.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kv",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ku",
+                  "text": "Many startups explore an Ohio website builder for small business. These DIY platforms are affordable and user-friendly. However, they can limit advanced features and design uniqueness. For complete control, custom development is often better.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kx",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kw",
+                  "text": "If you sell products, an Ohio ecommerce website requires specific tools. You need secure payment gateways, inventory management, and tax calculations for Ohio sales. A specialized platform handles these complexities.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kz",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ky",
+                  "text": "Reliable Ohio small business web hosting is the backbone of your site. It affects speed, security, and uptime. Local providers sometimes offer faster service and support tailored to Ohio businesses. Daily backups are critical to protect your data.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k11",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k10",
+                  "text": "Marketing Your Website to the Ohio Community",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k13",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k12",
+                  "text": "A website alone does not bring customers. You must promote it. Effective Ohio small business marketing blends online and offline tactics. Share your site on social media, in local newsletters, and on your business cards.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k15",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k14",
+                  "text": "Consider writing a blog about your industry with Ohio-specific advice. This builds authority and improves SEO. Engage with local community events online. Your website should be the hub for all these activities.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k17",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k16",
+                  "text": "Email newsletters are powerful for keeping Ohio customers engaged. Use your website to collect email addresses. Send updates about new services or local promotions. This direct line to your audience builds repeat business.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1c",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k19",
+                  "href": "https://dolphindesignworks.com/category/tips-tricks/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k18",
+                  "text": "You can find more practical tips on our ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1a",
+                  "text": "Tips & Tricks – Dolphin Design Works",
+                  "marks": [
+                    "k19"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1b",
+                  "text": " page.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1e",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1d",
+                  "text": "Taking the Next Step for Your Ohio Business",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1f",
+                  "text": "Your small business website Ohio project starts with a decision. Will you use a generic template, or invest in a custom solution that reflects your brand? The right choice pays for itself through increased credibility and customer reach.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1i",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1h",
+                  "text": "Focus on clarity and local relevance. Ensure your contact information is prominent. Highlight what makes your Ohio business special. A professional site tells customers you are serious and here to stay.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1k",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1j",
+                  "text": "Ready to build your online foundation? Begin by reviewing your goals and budget. Then, consult with a local expert who understands the Ohio market. A tailored website is an investment in your community and your future.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1p",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k1m",
+                  "href": "https://dolphindesignworks.com/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1l",
+                  "text": "For a closer look at our approach to web solutions, visit ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1n",
+                  "text": "Dolphin Design Works - Innovative Website Solutions",
+                  "marks": [
+                    "k1m"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1o",
+                  "text": ". Let's create a website that works for Ohio.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "local-web-design-services",
+            "small-business-online-presence"
+          ]
+        }
+      },
+      {
+        "id": "post-the-critical-work-your-website-needs-after-the-launch",
+        "slug": "the-critical-work-your-website-needs-after-the-launch",
+        "status": "published",
+        "data": {
+          "title": "The Critical Work Your Website Needs After the Launch",
+          "description": "Your website launched last year, but when was the last time you updated its software? A stunning new site is a powerful tool, but its value decays rapidly…",
+          "post_date": "2026-04-13T00:00:00.000Z",
+          "featured_image": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-the-critical-work-your-website-needs-after-the-launch.webp",
+              "alt": "the critical work your website needs after the launch",
+              "filename": "post-the-critical-work-your-website-needs-after-the-launch.webp"
+            }
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k1r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1q",
+                  "text": "Your website launched last year, but when was the last time you updated its software? A stunning new site is a powerful tool, but its value decays rapidly without consistent care. This ongoing work, often called website maintenance services, is what separates a reliable business asset from a security liability that slowly drives customers away.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k1t",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1s",
+                  "text": "What Do Website Maintenance Services Include?",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k21",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k1u",
+                  "text": "Think of website maintenance as the routine oil changes and tire rotations for your online presence. It’s not glamorous, but it prevents catastrophic breakdowns. A comprehensive plan typically involves several core tasks. Regular ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1v",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1w",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1x",
+                  "text": "website updates",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1y",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k1z",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k20",
+                  "text": " are fundamental. This includes applying updates to the core platform, themes, and plugins. These patches often fix security holes and bugs. Without them, your site becomes an easy target.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k22",
+                  "text": "Consistent ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k23",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k24",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k25",
+                  "text": "website backup",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k26",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k27",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k28",
+                  "text": " creation is your ultimate safety net. If a hack or a bad update corrupts your site, a recent backup allows for a full restore with minimal data loss. This process should be automated and tested periodically. Another pillar is ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k29",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2a",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2b",
+                  "text": "website security",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2c",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2d",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2e",
+                  "text": " monitoring. This involves scanning for malware, suspicious activity, and implementing firewalls to block common attack vectors before they cause harm.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2g",
+                  "text": "Performance ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2h",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2i",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2j",
+                  "text": "website optimization",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2k",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2l",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2m",
+                  "text": " is also key. This means checking loading speeds, compressing images, and ensuring all features work as intended. Slow sites frustrate users and hurt search rankings. Finally, ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2n",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2o",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2p",
+                  "text": "website monitoring",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2q",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2r",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2s",
+                  "text": " ensures uptime. If your site goes down, you should know immediately, not hours later when a customer complains. A good provider handles these technical chores so you can focus on your business.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2v",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2u",
+                  "text": "Why Ongoing Site Maintenance Is Non-Negotiable",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k2x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2w",
+                  "text": "Many business owners view a website as a one-time project. This perspective creates significant risk. The digital landscape is not static. Hackers develop new methods daily. Browsers and devices change how they display content. Search engines like Google update their algorithms, prioritizing secure, fast, and mobile-friendly sites.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3b",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k2y",
+                  "text": "Neglecting ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k2z",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k30",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k31",
+                  "text": "website upkeep",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k32",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k33",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k34",
+                  "text": " makes your site vulnerable on all these fronts. An outdated plugin can serve as an open door for malware, potentially leading to stolen customer data or a site takeover. Google may label an unsecure site with a warning, scaring off most visitors. Broken links or forms that stop working create a poor user experience, directly costing you leads and sales. The cost of emergency repair after a crisis is almost always higher than the predictable cost of consistent ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k35",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k36",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k37",
+                  "text": "website management",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k38",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k39",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3a",
+                  "text": ".",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3c",
+                  "text": "Your site is often the first impression for potential clients. Regular maintenance ensures that impression remains professional and trustworthy. It protects your initial investment and ensures your site continues to work for you, not against you.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3f",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3e",
+                  "text": "Managing Your Website: DIY vs. Professional Support",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3n",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3g",
+                  "text": "You have two main paths for handling ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3h",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3i",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3j",
+                  "text": "site maintenance",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3k",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3l",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3m",
+                  "text": ": doing it yourself or hiring a professional service. The DIY route requires technical confidence and, most importantly, dedicated time. You must remember to log in weekly to check for updates, run backups, and review security logs. You also need to understand what each update might affect. For a hands-on business owner with technical skill, this is possible but often falls to the bottom of a busy to-do list.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k3y",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k3v",
+                  "href": "https://dolphindesignworks.com/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3o",
+                  "text": "Professional ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3p",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3q",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3r",
+                  "text": "website support",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3s",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3t",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3u",
+                  "text": " transfers this responsibility and risk to experts. A good provider, like our team at ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3w",
+                  "text": "Dolphin Design Works – Innovative Website Solutions",
+                  "marks": [
+                    "k3v"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k3x",
+                  "text": ", proactively manages these tasks for you. We monitor your site, apply updates during low-traffic hours, perform regular backups, and alert you to any issues. This approach provides peace of mind. You know your site is in expert hands, allowing you to devote your energy to running your business.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k40",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k3z",
+                  "text": "The choice depends on your resources. If you lack the time or technical knowledge, professional services are a smart investment in your business’s stability and security.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k42",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k41",
+                  "text": "Key Questions to Ask a Maintenance Provider",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k44",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k43",
+                  "text": "Not all maintenance plans are equal. When evaluating a service, ask specific questions. How often do they perform backups, and where are those backups stored? What is their process for applying updates? Do they test updates on a staging site first? What specific security monitoring do they provide? What is their response time if your site goes down? Clear answers to these questions will help you understand the level of care you’re buying.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k46",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k45",
+                  "text": "Integrating Maintenance with Your Web Hosting",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4e",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k47",
+                  "text": "Your choice of ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k48",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k49",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4a",
+                  "text": "web hosting",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4b",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4c",
+                  "text": "*",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4d",
+                  "text": " is deeply connected to maintenance. Think of hosting as the plot of land where your website house sits. Maintenance is the upkeep of the house itself. Some hosting providers offer only the land, basic server space. Others bundle in lawn care and basic repairs. It’s crucial to understand what your hosting includes.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4f",
+                  "text": "Many basic shared hosting plans do not include proactive maintenance. They keep the server running, but the security and updates for your specific site are your responsibility. Some managed hosting or specialized maintenance plans include these services. They handle the core technical upkeep, often paired with performance-optimized servers. For most small businesses, a combined solution that offers reliable hosting with professional maintenance is the most efficient and secure path forward.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4l",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k4i",
+                  "href": "https://dolphindesignworks.com/category/tips-tricks/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4h",
+                  "text": "You can find more practical guidance for business owners on our ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4j",
+                  "text": "Tips & Tricks – Dolphin Design Works",
+                  "marks": [
+                    "k4i"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4k",
+                  "text": " page.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4n",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4m",
+                  "text": "Your Website Requires Continuous Care",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4p",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4o",
+                  "text": "A website is never truly finished. It is a dynamic tool that requires continuous care to remain effective and secure. Professional website maintenance services provide that essential care, safeguarding your investment and protecting your business reputation. The small, regular cost of a maintenance plan prevents large, unexpected expenses from security breaches or major failures. It ensures your site remains fast, secure, and ready to welcome customers 24 hours a day. Review your current site’s health today, and make a plan for its ongoing care.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "website-management-and-maintenance"
+          ]
+        }
+      },
+      {
+        "id": "post-web-design-services-for-ohio-small-businesses",
+        "slug": "web-design-services-for-ohio-small-businesses",
+        "status": "published",
+        "data": {
+          "title": "Web Design Services for Ohio Small Businesses",
+          "description": "Only 30% of small businesses describe their website as effective. That means seven out of ten are likely losing customers before a first contact is ever…",
+          "post_date": "2026-04-24T00:00:00.000Z",
+          "featured_image": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-web-design-services-for-ohio-small-businesses.webp",
+              "alt": "web design services for ohio small businesses",
+              "filename": "post-web-design-services-for-ohio-small-businesses.webp"
+            }
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k4r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4q",
+                  "text": "Only 30% of small businesses describe their website as effective. That means seven out of ten are likely losing customers before a first contact is ever made. Your website is your first impression. What is it saying about your work?",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4t",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4s",
+                  "text": "Effective web design services build a foundation for your business online. They combine visual appeal with practical function. A good website is clear, loads fast, and works on any device. It guides visitors to the information they need and makes it simple for them to contact you. This is not just about looking nice. It is about building a tool that supports your business goals every day.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4v",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4u",
+                  "text": "The Scope of Modern Web Design Services",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k4x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4w",
+                  "text": "Today’s web design services cover much more than basic layout. They integrate strategy, technical skill, and user psychology. For a small business, this often starts with a conversation about your customers and your goals.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k50",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k4y",
+                  "text": "Responsive web design",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k4z",
+                  "text": " is a standard requirement. Your site must look and work perfectly on phones, tablets, and desktops. Google also favors mobile-friendly websites in search results, making this a critical element for visibility. This approach ensures every visitor has a positive experience, no matter how they find you.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k53",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k51",
+                  "text": "UI/UX design",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k52",
+                  "text": " focuses on how people interact with your site. UI, or user interface, deals with the visual elements like buttons and menus. UX, or user experience, involves the overall feel and ease of navigation. Good UI/UX design removes frustration and helps visitors complete tasks, like finding your phone number or service list.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k59",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k54",
+                  "text": "Many businesses need ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k55",
+                  "text": "custom website development",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k56",
+                  "text": ". A custom site is built to your specific needs rather than using a rigid template. This is ideal for businesses with unique processes or those who want a distinct online presence. It often involves both ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k57",
+                  "text": "front-end development",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k58",
+                  "text": ", which is what users see and interact with, and back-end work that makes everything function.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5a",
+                  "text": "For businesses selling online, ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5b",
+                  "text": "e-commerce web design",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5c",
+                  "text": " is a specialized service. It involves creating secure product pages, shopping carts, and payment systems. The design must build trust and make the buying process smooth to reduce cart abandonment.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5h",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5e",
+                  "text": "Sometimes a business already has a site that is underperforming. A ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5f",
+                  "text": "website redesign",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5g",
+                  "text": " can modernize its look, improve its speed, and align its content with current marketing goals. This process can breathe new life into an existing online asset.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5j",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5i",
+                  "text": "Understanding the Website Creation Process",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5o",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k5l",
+                  "href": "https://dolphindesignworks.com/"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5k",
+                  "text": "A clear process makes professional web design services reliable. It turns a complex project into manageable steps with predictable outcomes. Most agencies, including our work at ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5m",
+                  "text": "Dolphin Design Works – Innovative Website Solutions",
+                  "marks": [
+                    "k5l"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5n",
+                  "text": ", follow a similar framework.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5p",
+                  "text": "It begins with planning. We discuss your business, audience, and objectives. What actions do you want visitors to take? Who are you trying to reach? This phase sets the direction for everything that follows. Skipping detailed planning often leads to a site that looks good but does not achieve its purpose.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5s",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5r",
+                  "text": "The design phase turns plans into visuals. Designers create layouts, choose color schemes, and select typography that reflects your brand. They often build a prototype or mockup for your review. This is where the principles of UI/UX design come to life, ensuring the site is intuitive.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5w",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5t",
+                  "text": "Development is the construction phase. Programmers write the code to build the site, integrating all planned features. For many projects, ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5u",
+                  "text": "WordPress development",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k5v",
+                  "text": " offers a powerful and flexible foundation. It allows for easy content updates by the business owner later. Developers also focus on speed and search engine optimization during this stage.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k5y",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5x",
+                  "text": "Testing happens before launch. The site is checked on different devices and browsers. Forms are tested, links are verified, and content is proofread. This quality control step is essential for a professional launch.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k62",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k5z",
+                  "text": "Finally, the site goes live. But the service does not end at launch. Ongoing ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k60",
+                  "text": "website maintenance",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k61",
+                  "text": " is crucial for security, software updates, and performance. A site that is not maintained can become slow, insecure, and prone to breaking.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k64",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k63",
+                  "text": "The Value of a Local Ohio Web Design Partner",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k66",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k65",
+                  "text": "Choosing a local provider for your web design services offers distinct advantages, especially for community-focused businesses. A local agency understands the Central Ohio market. They know the local customers, the regional competition, and the community culture.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k68",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k67",
+                  "text": "Communication is often easier and more personal. You can meet face-to-face if needed, which can streamline the planning and feedback process. A local partner has a stake in your success because your success reflects on their community work. They are also more accessible for ongoing support and quick questions after your site is live.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6a",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k69",
+                  "text": "Local agencies often build websites with a community focus. They know how to highlight your ties to Pickerington or Columbus. They can help you connect with local events and directories. This local SEO advantage can be significant for businesses that serve a specific geographic area.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6c",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6b",
+                  "text": "Furthermore, a local firm like ours operates with an understanding of small business budgets. We structure our web design services to provide high value without the high cost associated with large, impersonal agencies. Our process is transparent, and we explain options in clear terms.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6e",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6d",
+                  "text": "Your Website as a Business Tool",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6g",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6f",
+                  "text": "A website should work for you, not just exist. It is a salesperson, a service guide, and a branding hub that operates 24 hours a day. The right web design services transform this digital space from a basic online brochure into a core component of your business operations.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6k",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6h",
+                  "text": "This involves strategic thinking about ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k6i",
+                  "text": "landing page design",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k6j",
+                  "text": " for specific marketing campaigns, ensuring your hosting is reliable, and setting up analytics to track what is working. Every element, from the contact form to the portfolio gallery, should have a defined purpose.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6m",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6l",
+                  "text": "The result is a website that builds credibility, generates leads, and supports your growth. It tells your story in a way that resonates with the people you want to serve. It turns casual browsers into committed customers.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6o",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6n",
+                  "text": "Ready to see what a focused, professional website can do for your Ohio business? The first step is a conversation about your goals. Let’s build a site that truly represents your work.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "local-web-design-services"
+          ]
+        }
+      },
+      {
+        "id": "post-website-maintenance-services-a-practical-guide-for-small-businesses",
+        "slug": "website-maintenance-services-a-practical-guide-for-small-businesses",
+        "status": "published",
+        "data": {
+          "title": "Website Maintenance Services: A Practical Guide for Small Businesses",
+          "description": "Did you know that 43% of cyber attacks target small businesses? Without proper care, your website becomes a liability. Professional website maintenance…",
+          "post_date": "2026-04-24T00:00:00.000Z",
+          "featured_image": {
+            "$media": {
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-website-maintenance-services-a-practical-guide-for-small-businesses.webp",
+              "alt": "website maintenance services a practical guide for small businesses",
+              "filename": "post-website-maintenance-services-a-practical-guide-for-small-businesses.webp"
+            }
+          },
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k6q",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6p",
+                  "text": "Did you know that 43% of cyber attacks target small businesses? Without proper care, your website becomes a liability. Professional website maintenance services are the first line of defense against such threats. They keep your site running smoothly, secure from hackers, and visible to customers. For any business in Central Ohio, this is not an optional extra. It is a core part of your operational budget.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6s",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6r",
+                  "text": "Think of your website like a company vehicle. You would not ignore oil changes or tire rotations. Similarly, your site needs regular checkups and tune-ups. Website maintenance services provide that essential care. They handle everything from software updates to security scans. This proactive approach prevents costly breakdowns and protects your reputation.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6u",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6t",
+                  "text": "What Website Maintenance Services Actually Include",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6w",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6v",
+                  "text": "Many business owners hear “maintenance” and think of occasional fixes. In reality, it is a comprehensive suite of ongoing tasks. These services ensure your site remains fast, secure, and reliable. They combine technical expertise with routine checks. For small teams with limited IT knowledge, this support is invaluable.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k6y",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6x",
+                  "text": "At its core, website maintenance encompasses several key areas. Regular website updates are fundamental. This includes updating the content management system, plugins, and themes. Outdated software is the most common entry point for hackers. Consistent updates close these security gaps. Another critical area is website security. This involves monitoring for malware, implementing firewalls, and conducting regular scans. Proactive security measures stop attacks before they happen.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k70",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k6z",
+                  "text": "Performance is another focus. Website optimization tasks ensure your pages load quickly. Slow sites frustrate visitors and hurt search rankings. Maintenance also includes website backup solutions. Regular, automated backups save your data. If something goes wrong, you can restore your site to a previous state with minimal downtime. Together, these elements form a complete website management strategy.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k72",
+              "style": "h2",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k71",
+                  "text": "The Essential Tasks: Breaking Down Website Upkeep",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k74",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k73",
+                  "text": "Effective site maintenance is built on a checklist of recurring duties. These tasks prevent small issues from becoming major crises. Let’s look at the most important components.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k76",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k75",
+                  "text": "Core Updates and Technical Support",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k78",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k77",
+                  "text": "Software does not stand still. Developers release patches for security and new features. Failing to apply these updates leaves your site vulnerable. A maintenance plan schedules these updates regularly. It also includes testing to ensure new code does not break existing functions. This is a basic form of website support that keeps everything current.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7a",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k79",
+                  "text": "Your web hosting environment also needs attention. Server software and configurations must be reviewed. Good maintenance includes checking hosting resources and uptime. This ensures your site remains accessible to visitors at all hours.",
+                  "marks": []
+                }
+              ]
+            }
+          ]
+        },
+        "taxonomies": {
+          "category": [
+            "small-business-online-presence"
+          ]
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "page-privacy-policy",
+        "slug": "privacy-policy",
+        "status": "published",
+        "data": {
+          "title": "Privacy Policy",
+          "description": "Explore our comprehensive Privacy Policy at Dolphin Design Works, ensuring your data privacy and security with transparent practices and detailed guidelines.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "k7d",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7b",
+                  "text": "Last Updated:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7c",
+                  "text": " December 7, 2026",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7f",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7e",
+                  "text": "Introduction",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7k",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k7h",
+                  "href": "https://dolphindesignworks.com"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7g",
+                  "text": "Welcome to Dolphin Design Works (“we,” “us,” or “our”). This Privacy Policy outlines how we collect, use, share, and protect your personal information when you use our website: ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7i",
+                  "text": "https://www.dolphindesignworks.com",
+                  "marks": [
+                    "k7h"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7j",
+                  "text": " (the \"Site\").",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7o",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7l",
+                  "text": "1",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7m",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7n",
+                  "text": " Information We Collect",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k7r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7p",
+                  "text": "Personal Information You Provide Directly:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7q",
+                  "text": " Such as your name, email address, or phone number when you contact us or submit a form.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k7u",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7s",
+                  "text": "Automatically-Collected Data:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7t",
+                  "text": " Such as IP address, browser type, and pages viewed, collected via cookies and similar technologies.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k7y",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7v",
+                  "text": "2",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7w",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k7x",
+                  "text": " How We Use Your Information",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k80",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k7z",
+                  "text": "To respond to inquiries and provide services.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k82",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k81",
+                  "text": "To improve our website and user experience.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k84",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k83",
+                  "text": "To monitor usage and analytics.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k88",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k85",
+                  "text": "3",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k86",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k87",
+                  "text": " Cookies & Tracking Technologies",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k8a",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k89",
+                  "text": "We use cookies and related technologies to recognize returning visitors, improve site functionality, and analyze traffic. You may manage or disable cookies in your browser settings.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k8l",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "k8c",
+                  "href": "https://www.hcaptcha.com/"
+                },
+                {
+                  "_type": "link",
+                  "_key": "k8f",
+                  "href": "https://www.hcaptcha.com/privacy"
+                },
+                {
+                  "_type": "link",
+                  "_key": "k8i",
+                  "href": "https://www.hcaptcha.com/terms"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8b",
+                  "text": "Our contact form uses ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8d",
+                  "text": "hCaptcha",
+                  "marks": [
+                    "k8c"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8e",
+                  "text": " to protect against spam. hCaptcha may collect information about your device and how you interact with the form to confirm you are a person. Its use is governed by the hCaptcha ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8g",
+                  "text": "Privacy Policy",
+                  "marks": [
+                    "k8f"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8h",
+                  "text": " and ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8j",
+                  "text": "Terms of Service",
+                  "marks": [
+                    "k8i"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8k",
+                  "text": ". Messages you send through the form are delivered to us by our form provider, Web3Forms.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k8p",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8m",
+                  "text": "4",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8n",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8o",
+                  "text": " Data Sharing & Disclosure",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k8r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8q",
+                  "text": "We may share information with:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k8u",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8s",
+                  "text": "Service Providers",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8t",
+                  "text": " who support website operations (e.g., hosting, analytics).",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k8x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8v",
+                  "text": "Legal Authorities",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8w",
+                  "text": " if required by law or to protect our rights.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "k91",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k8y",
+                  "text": "5",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k8z",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k90",
+                  "text": " Data Retention",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k93",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k92",
+                  "text": "We retain personal data only as long as necessary for business purposes or to comply with legal obligations.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k97",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k94",
+                  "text": "6",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k95",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k96",
+                  "text": " Your Privacy Rights",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k99",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k98",
+                  "text": "Depending on your location, you may have rights to access, correct, or delete your personal information. Users in the EU and California may have additional rights under GDPR or CCPA.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9d",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9a",
+                  "text": "7",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9b",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9c",
+                  "text": " Children’s Privacy",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9f",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9e",
+                  "text": "Our Site is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe we have, please contact us to request deletion.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9j",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9g",
+                  "text": "8",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9h",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9i",
+                  "text": " International Data Transfers",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9l",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9k",
+                  "text": "If you are outside the U.S., please note that your information may be transferred to and processed in the U.S. We take steps to protect your data when this occurs.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9p",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9m",
+                  "text": "9",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9n",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9o",
+                  "text": " Security Measures",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9r",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9q",
+                  "text": "We use reasonable administrative, technical, and physical safeguards to protect your personal data. However, no system can be guaranteed 100% secure.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9v",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9s",
+                  "text": "10",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9t",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9u",
+                  "text": " Changes to This Privacy Policy",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "k9x",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9w",
+                  "text": "We may update this Privacy Policy from time to time. Updates will be posted with a new “Last Updated” date. Please review it periodically.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ka1",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "k9y",
+                  "text": "11",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "k9z",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "ka0",
+                  "text": " Contact Us",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ka3",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka2",
+                  "text": "If you have any questions about this Privacy Policy, please contact us:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "ka6",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka4",
+                  "text": "Email:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "ka5",
+                  "text": " domains@dolphindesignworks.com",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "ka9",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "ka7",
+                  "text": "Phone:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "ka8",
+                  "text": " 614-524.4430",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "page-terms-of-service",
+        "slug": "terms-of-service",
+        "status": "published",
+        "data": {
+          "title": "Terms of Service",
+          "description": "Explore Dolphin Design Works' comprehensive Terms of Service to understand user agreements and platform guidelines for a seamless experience.",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "kac",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kaa",
+                  "text": "Last Updated:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kab",
+                  "text": " September 1, 2025",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kag",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kad",
+                  "text": "1",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kae",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kaf",
+                  "text": " Acceptance of Terms",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kal",
+              "style": "normal",
+              "markDefs": [
+                {
+                  "_type": "link",
+                  "_key": "kai",
+                  "href": "https://dolphindesignworks.com"
+                }
+              ],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kah",
+                  "text": "By accessing or using the website ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kaj",
+                  "text": "https://www.dolphindesignworks.com",
+                  "marks": [
+                    "kai"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kak",
+                  "text": " (“Site”), you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree, please do not use this Site.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kap",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kam",
+                  "text": "2",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kan",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kao",
+                  "text": " Use of the Site",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kar",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kaq",
+                  "text": "You may use the Site for lawful purposes only.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kat",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kas",
+                  "text": "You agree not to use the Site in any way that could damage, disable, or impair its operation.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kav",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kau",
+                  "text": "Unauthorized attempts to access restricted areas of the Site are strictly prohibited.",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kaz",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kaw",
+                  "text": "3",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kax",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kay",
+                  "text": " Intellectual Property",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kb1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kb0",
+                  "text": "All content on this Site, including text, graphics, logos, and images, is the property of Dolphin Design Works or its content suppliers and is protected by copyright, trademark, and other intellectual property laws. You may not reproduce, distribute, or create derivative works without our prior written consent.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kb5",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kb2",
+                  "text": "4",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kb3",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kb4",
+                  "text": " Third-Party Links",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kb7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kb6",
+                  "text": "Our Site may contain links to third-party websites. We are not responsible for the content, policies, or practices of those websites. Accessing them is at your own risk.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbb",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kb8",
+                  "text": "5",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kb9",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kba",
+                  "text": " Disclaimer of Warranties",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbd",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbc",
+                  "text": "The Site and its content are provided “as is” and without warranties of any kind, whether express or implied. We make no warranties regarding the accuracy, reliability, or availability of the Site.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbh",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbe",
+                  "text": "6",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbf",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbg",
+                  "text": " Limitation of Liability",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbj",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbi",
+                  "text": "To the fullest extent permitted by law, Dolphin Design Works shall not be liable for any damages arising out of your use or inability to use the Site, including but not limited to indirect, incidental, or consequential damages.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbn",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbk",
+                  "text": "7",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbl",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbm",
+                  "text": " Indemnification",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbp",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbo",
+                  "text": "You agree to indemnify, defend, and hold harmless Dolphin Design Works, its officers, employees, and affiliates, from and against any claims, liabilities, damages, losses, or expenses arising from your use of the Site or violation of these Terms.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbt",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbq",
+                  "text": "8",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbr",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbs",
+                  "text": " Changes to Terms",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbv",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbu",
+                  "text": "We may update these Terms of Service at any time. Any changes will be posted on this page with a new “Last Updated” date. Continued use of the Site after changes means you accept the updated Terms.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kbz",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kbw",
+                  "text": "9",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kbx",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kby",
+                  "text": " Governing Law",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kc1",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc0",
+                  "text": "These Terms shall be governed by and construed in accordance with the laws of the State of Ohio, without regard to its conflict of law provisions.",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kc5",
+              "style": "h3",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc2",
+                  "text": "10",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kc3",
+                  "text": ".",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "kc4",
+                  "text": " Contact Us",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kc7",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc6",
+                  "text": "If you have any questions about these Terms of Service, please contact us:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "block",
+              "_key": "kca",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kc8",
+                  "text": "Email:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kc9",
+                  "text": " domains@dolphindesignworks.com",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            },
+            {
+              "_type": "block",
+              "_key": "kcd",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "kcb",
+                  "text": "Phone:",
+                  "marks": [
+                    "strong"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "kcc",
+                  "text": " 614-524.4430",
+                  "marks": []
+                }
+              ],
+              "listItem": "bullet",
+              "level": 1
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

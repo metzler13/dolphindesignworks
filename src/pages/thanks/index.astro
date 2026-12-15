@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+export const prerender = true;
 import { site } from '../../data/site';
 ---
 <BaseLayout title={`Thank you | ${site.name}`} description="Thanks for getting in touch." noindex>

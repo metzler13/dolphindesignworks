@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import logo from '../assets/uploads/2025-09-ddw-logo-white.png';
 import { nav, site } from '../data/site';
+import type { Contact } from '../lib/cms';
+interface Props { contact: Contact }
+const { contact } = Astro.props;
 const year = new Date().getFullYear();
 ---
 <footer class="bg-navy-950 text-white/80">
@@ -21,10 +24,10 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="font-display text-lg font-semibold text-white">Contact</h2>
       <ul class="mt-3 space-y-2 text-sm">
-        <li><a href={`mailto:${site.email}`} class="inline-flex items-center gap-2 hover:text-brand"><Icon name="mail" class="size-4 text-brand" />{site.email}</a></li>
-        <li><a href={site.phoneHref} class="inline-flex items-center gap-2 hover:text-brand"><Icon name="phone" class="size-4 text-brand" />{site.phone}</a></li>
-        <li class="inline-flex items-center gap-2"><Icon name="pin" class="size-4 text-brand" />{site.location}</li>
-        <li><a href={site.facebook} class="inline-flex items-center gap-2 hover:text-brand" rel="noopener"><Icon name="facebook" class="size-4 text-brand" />Follow us {site.facebookHandle}</a></li>
+        <li><a href={`mailto:${contact.email}`} class="inline-flex items-center gap-2 hover:text-brand"><Icon name="mail" class="size-4 text-brand" />{contact.email}</a></li>
+        <li><a href={contact.phoneHref} class="inline-flex items-center gap-2 hover:text-brand"><Icon name="phone" class="size-4 text-brand" />{contact.phone}</a></li>
+        <li class="inline-flex items-center gap-2"><Icon name="pin" class="size-4 text-brand" />{contact.location}</li>
+        <li><a href={contact.facebook} class="inline-flex items-center gap-2 hover:text-brand" rel="noopener"><Icon name="facebook" class="size-4 text-brand" />Follow us {contact.facebookHandle}</a></li>
       </ul>
     </div>
   </div>

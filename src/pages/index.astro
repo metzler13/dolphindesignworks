@@ -1,37 +1,37 @@
 ---
 import { Image } from 'astro:assets';
+import { Image as CmsImage } from 'emdash/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { site, heroPoints, services, process, projects, testimonials, whyChoose } from '../data/site';
+import { projects as fallbackProjects } from '../data/site';
+import { getContact, getHomepage, getProjects, getTestimonials } from '../lib/cms';
 import headshot from '../assets/uploads/2025-09-rick-headshot-gray-polo-home-office.png';
 import monitor from '../assets/uploads/2025-09-monitor-with-logo.jpg';
-import { getCollection } from 'astro:content';
-// Old WordPress short links (/?p=123, /?page_id=123) -> new URLs, handled in the browser so it works on any host.
-const allPosts = await getCollection('blog');
-const legacyIds: Record<string, string> = { 3: '/privacy-policy/', 373040: '/terms-of-service/', 373131: '/blog-articles/' };
-for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
+// All text below comes from EmDash (admin > Homepage & contact, Projects, Testimonials).
+const home = await getHomepage(Astro);
+const contact = await getContact(Astro);
+const cmsProjects = await getProjects(Astro);
+const testimonials = await getTestimonials(Astro);
+const projectCount = cmsProjects.length || fallbackProjects.length;
 ---
 <BaseLayout>
-  <script is:inline define:vars={{ legacyIds }}>
-    (function () { var q = new URLSearchParams(location.search); var id = q.get('p') || q.get('page_id'); if (id && legacyIds[id]) location.replace(legacyIds[id]); })();
-  </script>
   <!-- Hero -->
   <section class="relative overflow-hidden bg-navy-900 text-white">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(247,111,0,0.28),transparent_60%),radial-gradient(40rem_30rem_at_-10%_110%,rgba(26,61,120,0.9),transparent_60%)]"></div>
     <div class="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">More than 20 years of experience</p>
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">{home.heroEyebrow}</p>
         <h1 class="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
-          <span class="text-brand">Affordable</span> Web Design <span class="block text-3xl font-medium text-white/90 sm:text-4xl lg:text-5xl mt-2">for Central Ohio Small Businesses</span>
+          <span class="text-brand">{home.heroHighlight}</span> {home.heroTitle} <span class="block text-3xl font-medium text-white/90 sm:text-4xl lg:text-5xl mt-2">{home.heroSubtitle}</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">We craft beautiful, professional websites tailored for small businesses, churches, and nonprofits in Columbus and across Central Ohio. Get online with a stunning website that fits your budget and goals perfectly.</p>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{home.heroIntro}</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="#contact" class="btn-primary">Get a free quote <Icon name="arrow" class="size-5" /></a>
           <a href="#projects" class="btn-ghost">See our work</a>
         </div>
         <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white/90">
-          {heroPoints.map((p) => (
+          {home.heroPoints.map((p) => (
             <li class="flex items-center gap-2"><span class="grid size-6 place-items-center rounded-full bg-brand/20 text-brand"><Icon name="check" class="size-4" /></span>{p}</li>
           ))}
         </ul>
@@ -55,11 +55,9 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
       </div>
       <div>
         <p class="eyebrow">Who we are</p>
-        <h2 class="section-title mt-2">Hi, I'm Rick Metzler</h2>
+        <h2 class="section-title mt-2">{home.aboutHeading}</h2>
         <div class="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
-          <p>I'm a Pickerington, Ohio resident where I've lived with my wife and 4 children for over 30 years. With more than 35 years experience as a computer programmer in Central Ohio's IT community, I've built a solid foundation in technology.</p>
-          <p>Back in the mid-2000s, I picked up website building as a hobby—a side interest that grew into something much bigger. Soon, I was crafting professional sites for local churches, nonprofits, and small businesses throughout Ohio.</p>
-          <p>If you're a small business owner, church leader, or nonprofit looking for a website but unsure where to begin, I'd love to chat and explore how I can help bring your vision to life.</p>
+          {home.aboutParagraphs.map((p) => <p>{p}</p>)}
         </div>
         <a href="#contact" class="mt-8 inline-flex items-center gap-2 font-bold text-accent-ink hover:underline">Let's talk about your project <Icon name="arrow" class="size-5" /></a>
       </div>
@@ -71,11 +69,11 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="max-w-2xl">
         <p class="eyebrow">Our services</p>
-        <h2 class="section-title mt-2">Web design &amp; hosting services in Central Ohio</h2>
-        <p class="mt-4 text-lg text-fg-muted">From first design to hosting and upkeep, we help Columbus-area small businesses, churches, and nonprofits look great online. Explore our full range of services designed to elevate your brand, enhance user experience, and drive measurable growth.</p>
+        <h2 class="section-title mt-2">{home.servicesHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{home.servicesIntro}</p>
       </div>
       <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((s) => (
+        {home.services.map((s) => (
           <li class="card group p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5">
             <span class="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand-ink transition group-hover:bg-brand group-hover:text-navy-950 dark:bg-brand/15 dark:text-brand"><Icon name={s.icon} /></span>
             <h3 class="mt-5 text-xl font-semibold text-navy-800 dark:text-white">{s.title}</h3>
@@ -91,11 +89,11 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Our process</p>
-        <h2 class="section-title mt-2">How we work together</h2>
-        <p class="mt-4 text-lg text-fg-muted">We've streamlined our process to be simple, transparent, and focused on delivering exceptional results that exceed your expectations.</p>
+        <h2 class="section-title mt-2">{home.processHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{home.processIntro}</p>
       </div>
       <ol class="mt-14 grid gap-6 lg:grid-cols-3">
-        {process.map((step, i) => (
+        {home.process.map((step, i) => (
           <li class="card relative p-7 pt-9">
             <span class="absolute -top-5 left-7 grid size-10 place-items-center rounded-full bg-navy-800 font-display text-lg font-semibold text-white ring-4 ring-bg">{i + 1}</span>
             <div class="flex items-center gap-3">
@@ -118,12 +116,27 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand">Recent projects</p>
-          <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">Work we're proud of</h2>
-          <p class="mt-4 text-lg text-white/75">Take a look at some of our recent work for small businesses, churches, and nonprofits throughout Central Ohio and beyond.</p>
+          <h2 class="mt-2 text-3xl font-semibold sm:text-4xl">{home.projectsHeading}</h2>
+          <p class="mt-4 text-lg text-white/75">{home.projectsIntro}</p>
         </div>
       </div>
       <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
+        {cmsProjects.length > 0 ? cmsProjects.map((p, i) => (
+          <li class={i >= 6 ? 'project-more hidden' : ''}>
+            <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
+              <div class="overflow-hidden">
+                {p.screenshot && <CmsImage image={p.screenshot} alt={p.screenshot.alt || `Homepage of the ${p.name} website`} width={800} height={500} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-105" />}
+              </div>
+              <div class="flex items-center justify-between gap-3 p-5">
+                <div>
+                  <h3 class="text-lg font-semibold">{p.name}</h3>
+                  <p class="text-sm text-white/65">{p.domain}</p>
+                </div>
+                <Icon name="external" class="size-5 shrink-0 text-white/50 transition group-hover:text-brand" />
+              </div>
+            </a>
+          </li>
+        )) : fallbackProjects.map((p, i) => (
           <li class={i >= 6 ? 'project-more hidden' : ''}>
             <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
               <div class="overflow-hidden">
@@ -141,7 +154,7 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
         ))}
       </ul>
       <div class="mt-10 text-center">
-        <button type="button" id="more-projects" class="btn-ghost">Show all {projects.length} projects</button>
+        <button type="button" id="more-projects" class="btn-ghost">Show all {projectCount} projects</button>
       </div>
     </div>
   </section>
@@ -151,8 +164,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Testimonials</p>
-        <h2 class="section-title mt-2">What our clients say</h2>
-        <p class="mt-4 text-lg text-fg-muted">Don't just take our word for it. Here's what small businesses, churches, and nonprofits say about working with Dolphin Design Works.</p>
+        <h2 class="section-title mt-2">{home.testimonialsHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{home.testimonialsIntro}</p>
       </div>
       <ul class="mt-14 columns-1 gap-6 md:columns-2 lg:columns-3">
         {testimonials.map((t) => (
@@ -175,8 +188,8 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Contact</p>
-        <h2 class="section-title mt-2">Ready to start your project?</h2>
-        <p class="mt-4 text-lg text-fg-muted">Let's discuss how we can help bring your vision to life. Get in touch for a free consultation and detailed project estimate.</p>
+        <h2 class="section-title mt-2">{home.contactHeading}</h2>
+        <p class="mt-4 text-lg text-fg-muted">{home.contactIntro}</p>
       </div>
       <div class="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <ContactForm />
@@ -184,16 +197,16 @@ for (const p of allPosts) if (p.data.wpId) legacyIds[p.data.wpId] = `/${p.id}/`;
           <div class="card p-7">
             <h3 class="text-2xl font-semibold text-navy-800 dark:text-white">Get in touch directly</h3>
             <ul class="mt-5 space-y-4">
-              <li><a href={site.phoneHref} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="phone" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Phone</span><span class="font-semibold">{site.phone}</span></span></a></li>
-              <li><a href={`mailto:${site.email}`} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="mail" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Email</span><span class="block break-all font-semibold">{site.email}</span></span></a></li>
-              <li class="flex items-center gap-4"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="pin" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Location</span><span class="font-semibold">{site.location}</span><span class="block text-sm text-fg-muted">{site.serviceArea}</span></span></li>
-              <li><a href={site.facebook} rel="noopener" class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="facebook" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Facebook</span><span class="font-semibold">Follow us {site.facebookHandle}</span></span></a></li>
+              <li><a href={contact.phoneHref} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="phone" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Phone</span><span class="font-semibold">{contact.phone}</span></span></a></li>
+              <li><a href={`mailto:${contact.email}`} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="mail" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Email</span><span class="block break-all font-semibold">{contact.email}</span></span></a></li>
+              <li class="flex items-center gap-4"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="pin" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Location</span><span class="font-semibold">{contact.location}</span><span class="block text-sm text-fg-muted">{contact.serviceArea}</span></span></li>
+              <li><a href={contact.facebook} rel="noopener" class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="facebook" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Facebook</span><span class="font-semibold">Follow us {contact.facebookHandle}</span></span></a></li>
             </ul>
           </div>
           <div class="rounded-2xl bg-navy-800 p-7 text-white">
             <h3 class="text-2xl font-semibold">Why choose Dolphin Design Works?</h3>
             <ul class="mt-5 space-y-3">
-              {whyChoose.map((w) => (<li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand text-navy-950"><Icon name="check" class="size-4" /></span>{w}</li>))}
+              {home.whyChoose.map((w) => (<li class="flex items-center gap-3"><span class="grid size-6 place-items-center rounded-full bg-brand text-navy-950"><Icon name="check" class="size-4" /></span>{w}</li>))}
             </ul>
           </div>
         </div>
