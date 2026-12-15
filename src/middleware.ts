@@ -47,6 +47,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
     }
   }
   const response = await next();
-  for (const [k, v] of Object.entries(securityHeaders)) if (!response.headers.has(k)) response.headers.set(k, v);
-  return response;
+  // Only HTML pages; some responses (images, proxied files) have read-only headers.
+  if (!response.headers.get('content-type')?.includes('text/html')) return response;
+  try {
+    for (const [k, v] of Object.entries(securityHeaders)) if (!response.headers.has(k)) response.headers.set(k, v);
+    return response;
+  } catch {
+    const copy = new Response(response.body, response);
+    for (const [k, v] of Object.entries(securityHeaders)) if (!copy.headers.has(k)) copy.headers.set(k, v);
+    return copy;
+  }
 });

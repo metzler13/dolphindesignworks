@@ -433,6 +433,11 @@
           "searchable": true
         },
         {
+          "slug": "seo_title",
+          "label": "Browser / Google title (optional)",
+          "type": "string"
+        },
+        {
           "slug": "description",
           "label": "Summary (for search results)",
           "type": "text",
@@ -592,7 +597,7 @@
           "domain": "pluggedin.study",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-pluggedin-study.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-pluggedin-study.webp",
               "alt": "Homepage of the Plugged In Study website",
               "filename": "project-pluggedin-study.webp"
             }
@@ -609,7 +614,7 @@
           "domain": "videogamemissions.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-videogamemissions-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-videogamemissions-com.webp",
               "alt": "Homepage of the Video Game Missions website",
               "filename": "project-videogamemissions-com.webp"
             }
@@ -626,7 +631,7 @@
           "domain": "pnrc.miami",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-pnrc-miami.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-pnrc-miami.webp",
               "alt": "Homepage of the Joint Pediatric Nephrology Meeting website",
               "filename": "project-pnrc-miami.webp"
             }
@@ -643,7 +648,7 @@
           "domain": "emraxxservices.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-emraxxservices-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-emraxxservices-com.webp",
               "alt": "Homepage of the Emraxx Services, LLC website",
               "filename": "project-emraxxservices-com.webp"
             }
@@ -660,7 +665,7 @@
           "domain": "forwardfinancialgroup.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-forwardfinancialgroup-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-forwardfinancialgroup-com.webp",
               "alt": "Homepage of the Forward Financial Group website",
               "filename": "project-forwardfinancialgroup-com.webp"
             }
@@ -677,7 +682,7 @@
           "domain": "stjohnslinnville.org",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-stjohnslinnville-org.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-stjohnslinnville-org.webp",
               "alt": "Homepage of the St John's Lutheran website",
               "filename": "project-stjohnslinnville-org.webp"
             }
@@ -694,7 +699,7 @@
           "domain": "vschoa.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-vschoa-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-vschoa-com.webp",
               "alt": "Homepage of the Villages at Sycamore Creek HOA website",
               "filename": "project-vschoa-com.webp"
             }
@@ -711,7 +716,7 @@
           "domain": "xtremelimo.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-xtremelimo-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-xtremelimo-com.webp",
               "alt": "Homepage of the Xtreme Limo, LLC website",
               "filename": "project-xtremelimo-com.webp"
             }
@@ -728,7 +733,7 @@
           "domain": "completelycleancarpet.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-completelycleancarpet-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-completelycleancarpet-com.webp",
               "alt": "Homepage of the Completely Clean website",
               "filename": "project-completelycleancarpet-com.webp"
             }
@@ -745,7 +750,7 @@
           "domain": "raybarco.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-raybarco-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-raybarco-com.webp",
               "alt": "Homepage of the Ray Bar Co. website",
               "filename": "project-raybarco-com.webp"
             }
@@ -762,7 +767,7 @@
           "domain": "jlawncareinc.com",
           "screenshot": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/project-jlawncareinc-com.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/project-jlawncareinc-com.webp",
               "alt": "Homepage of the J's Lawn Care website",
               "filename": "project-jlawncareinc-com.webp"
             }
@@ -839,7 +844,7 @@
           "post_date": "2026-04-13T00:00:00.000Z",
           "featured_image": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-building-a-professional-small-business-website-in-ohio.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/post-building-a-professional-small-business-website-in-ohio.webp",
               "alt": "building a professional small business website in ohio",
               "filename": "post-building-a-professional-small-business-website-in-ohio.webp"
             }
@@ -1296,7 +1301,7 @@
           "post_date": "2026-04-13T00:00:00.000Z",
           "featured_image": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-the-critical-work-your-website-needs-after-the-launch.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/post-the-critical-work-your-website-needs-after-the-launch.webp",
               "alt": "the critical work your website needs after the launch",
               "filename": "post-the-critical-work-your-website-needs-after-the-launch.webp"
             }
@@ -2014,7 +2019,7 @@
           "post_date": "2026-04-24T00:00:00.000Z",
           "featured_image": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-web-design-services-for-ohio-small-businesses.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/post-web-design-services-for-ohio-small-businesses.webp",
               "alt": "web design services for ohio small businesses",
               "filename": "post-web-design-services-for-ohio-small-businesses.webp"
             }
@@ -2536,7 +2541,7 @@
           "post_date": "2026-04-24T00:00:00.000Z",
           "featured_image": {
             "$media": {
-              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/emdash/seed/media/post-website-maintenance-services-a-practical-guide-for-small-businesses.webp",
+              "url": "https://raw.githubusercontent.com/metzler13/dolphindesignworks/main/seed/media/post-website-maintenance-services-a-practical-guide-for-small-businesses.webp",
               "alt": "website maintenance services a practical guide for small businesses",
               "filename": "post-website-maintenance-services-a-practical-guide-for-small-businesses.webp"
             }
@@ -2712,6 +2717,7 @@
         "status": "published",
         "data": {
           "title": "Privacy Policy",
+          "seo_title": "Privacy Principles at Dolphin Design Works",
           "description": "Explore our comprehensive Privacy Policy at Dolphin Design Works, ensuring your data privacy and security with transparent practices and detailed guidelines.",
           "content": [
             {
@@ -3469,6 +3475,7 @@
         "status": "published",
         "data": {
           "title": "Terms of Service",
+          "seo_title": "Dolphin Designworks: Terms of Service Overview",
           "description": "Explore Dolphin Design Works' comprehensive Terms of Service to understand user agreements and platform guidelines for a seamless experience.",
           "content": [
             {

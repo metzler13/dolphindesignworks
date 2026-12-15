@@ -27,6 +27,7 @@ if (!entry) return Astro.rewrite('/404/');
 
 type Data = {
   title: string;
+  seo_title?: string;
   description?: string;
   content?: unknown[];
   featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number };
@@ -34,10 +35,12 @@ type Data = {
 const d = entry.data as unknown as Data;
 const seo = getContentSeo(entry as never);
 const url = new URL(`/${slug}/`, site.url).toString();
-const fmt = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+const fmt = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const withBrand = (t: string) => (`${t} | ${site.name}` .length <= 60 ? `${t} | ${site.name}` : t);
 
-const title = seo?.title || (kind === 'post' ? withBrand(d.title) : `${d.title} | ${site.name}`);
+// SEO panel values (admin > entry > SEO) win when they've been filled in.
+const seoTitle = seo?.title && seo.title !== d.title ? seo.title : undefined;
+const title = seoTitle || d.seo_title || (kind === 'post' ? withBrand(d.title) : `${d.title} | ${site.name}`);
 const description = seo?.description || d.description || site.description;
 const ogImage = seo?.image || d.featured_image?.src;
 

@@ -57,6 +57,9 @@ async function media(srcPath, alt, name) {
   if (!fs.existsSync(out)) {
     await sharp(path.join(root, srcPath)).resize({ width: 1400, withoutEnlargement: true }).webp({ quality: 78 }).toFile(out);
   }
+  // SEED_MEDIA_LOCAL=1: read images from disk instead (local testing only; never commit that seed,
+  // it would bundle every image into the Worker).
+  if (process.env.SEED_MEDIA_LOCAL) return { $media: { file: `media/${file}`, alt, filename: file } };
   return { $media: { url: mediaBase + file, alt, filename: file } };
 }
 
@@ -189,6 +192,7 @@ const collections = [
     titleField: 'title',
     fields: [
       { slug: 'title', label: 'Title', type: 'string', required: true, searchable: true },
+      { slug: 'seo_title', label: 'Browser / Google title (optional)', type: 'string' },
       { slug: 'description', label: 'Summary (for search results)', type: 'text', searchable: true },
       { slug: 'content', label: 'Content', type: 'portableText', searchable: true },
     ],
@@ -228,7 +232,7 @@ const pages = fs.readdirSync(pagesDir).filter((f) => f.endsWith('.md')).sort().m
     id: `page-${slug}`,
     slug,
     status: 'published',
-    data: { title: data.title, description: data.description, content: markdownToPortableText(body) },
+    data: { title: data.title, ...(data.seoTitle ? { seo_title: data.seoTitle } : {}), description: data.description, content: markdownToPortableText(body) },
   };
 });
 

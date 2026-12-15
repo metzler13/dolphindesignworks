@@ -1,69 +1,70 @@
-# Dolphin Design Works website (Astro)
+# Dolphin Design Works website (Astro + EmDash)
 
-The static [Astro](https://astro.build) rebuild of dolphindesignworks.com, migrated from WordPress/Divi.
+dolphindesignworks.com, migrated from WordPress/Divi. Built with [Astro](https://astro.build) and
+[EmDash](https://emdashcms.com), and hosted on a Cloudflare Worker with a D1 database and R2 for images.
 
-## Commands
+## Editing content: the admin
 
-| Command           | What it does                                |
-| ----------------- | ------------------------------------------- |
-| `npm install`     | Install dependencies (Node 22+)             |
-| `npm run dev`     | Local dev server at http://localhost:4321   |
-| `npm run build`   | Build the static site into `dist/`          |
-| `npm run preview` | Serve the built site locally                |
+Sign in at **https://dolphindesignworks.com/_emdash/admin/** with your passkey (Face ID, Touch ID or Windows Hello).
+
+| In the admin | Changes |
+| --- | --- |
+| **Homepage & contact** | All homepage text: hero, about, services, process steps, section intros, "Why choose us", plus phone, email, location and Facebook (used in the header, footer and search-engine data) |
+| **Projects** | "Work we're proud of": name, web address, screenshot, order |
+| **Testimonials** | Client quotes and their order |
+| **Blog posts** | Articles at `/<slug>/`, with a featured image, categories and an SEO panel |
+| **Pages** | Privacy Policy, Terms of Service, and any new page (served at `/<slug>/`) |
+
+Edit, then **Publish**. Changes appear on the site within seconds, because publishing clears the cached page.
+Posts are not linked from the menu (by choice); the list is at `/blog-articles/`.
+
+## Changing code
+
+Design, layout, new features and SEO markup are code. Change them in this repo and push to `main`,
+and Cloudflare rebuilds and deploys. Content lives in the database, so editing files no longer changes
+live text, posts or pages.
 
 ## Where things live
 
-- `src/data/site.ts`: contact details, services, process steps, projects, testimonials and analytics IDs. Most homepage text edits go here.
-- `src/content/blog/*.md`: blog posts. Each one is served at `/<file-name>/`, the same URLs WordPress used.
-- `src/content/pages/*.md`: Privacy Policy and Terms of Service.
-- `src/assets/uploads/`: images. Astro resizes and converts them to WebP at build time.
-- `src/pages/index.astro`: homepage layout. `src/styles/global.css`: brand colors and fonts.
+- `src/pages/index.astro`: homepage layout (text comes from EmDash).
+- `src/pages/[slug].astro`: blog posts and pages. `src/pages/blog-articles/`: article list.
+- `src/lib/cms.ts`: reads EmDash content. Falls back to `src/data/site.ts` if the database is empty.
+- `src/data/site.ts`: site name, SEO defaults, Web3Forms key, analytics IDs, menu, and the fallback content.
+- `src/middleware.ts`: old WordPress URL redirects, trailing slashes, security headers.
+- `src/pages/sitemap.xml.ts`, `src/pages/rss.xml.ts`: sitemap and feed, built from EmDash content.
+- `astro.config.mjs`: Astro + EmDash setup. `cloudflare.config.ts`: Worker, D1, R2 and cron settings.
+- `seed/seed.json`: the content model and the starting content imported at first setup.
+  `scripts/build-seed.mjs` generates it from `seed/source/` (the old Markdown) and `src/data/site.ts`.
+  The seed only applies once, to a new database.
 
-## Add a blog post
+## Commands (Node 22.23+)
 
-Create `src/content/blog/my-new-post.md`:
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Local site and admin at http://localhost:4321 (local database in `.cloudflare/state`) |
+| `npm run build` | Build the Worker |
+| `npm run deploy` | Build and deploy with the Cloudflare CLI (`npx cf auth login` first) |
+| `npm run seed:build` | Regenerate `seed/seed.json` |
 
-```md
----
-title: "My New Post"
-description: "One or two sentences for Google and social previews."
-pubDate: 2026-12-01
-heroImage: ../../assets/uploads/my-image.png
-heroAlt: "What the image shows"
-categories: ["Local Web Design Services"]
----
+Locally, open `http://localhost:4321/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin` to skip passkey
+setup and load the starting content. That only works in `npm run dev`.
 
-Post text in Markdown…
-```
+## Cloudflare settings
 
-Set `draft: true` to hide a post. Commit and push, and the host rebuilds the site.
+- Worker name `dolphindesignworks`. Build command `npm run build`. Deploy command `npx cf deploy --prebuilt`.
+- The first deploy creates the D1 database `dolphindesignworks` and the R2 bucket `dolphindesignworks-media`.
+- Secret `EMDASH_ENCRYPTION_KEY` (Worker > Settings > Variables and Secrets). Keep a private copy: losing
+  it makes stored plugin secrets unreadable.
+- Size: the Worker is about 2.6 MB compressed, under the free plan's 3 MB limit. Site import/export in the
+  admin needs Workers Paid ($5/month).
+- Backups: EmDash writes automatic JSON backups to the R2 bucket (`backups/`).
 
-## Deploying
+## Analytics and forms
 
-### Cloudflare (Workers)
-The site is configured for Cloudflare in `wrangler.jsonc`. It serves the static `dist/` folder, with no server code.
-1. In the Cloudflare dashboard, go to *Workers & Pages → Create → Import a repository* and pick this repo.
-2. Project name: `dolphindesignworks` (must match `name` in `wrangler.jsonc`). Build command `npm run build`. Deploy command `npx wrangler deploy`.
-3. Add the build variable `NODE_VERSION` = `22`, then click Deploy. Every push to `main` redeploys.
-4. Contact form: get a free access key at web3forms.com (enter rick@dolphindesignworks.com and the key arrives by email). Paste it into `web3formsKey` in `src/data/site.ts`, then commit.
-5. Domain: go to *Settings → Domains & Routes → Add → Custom domain* and enter `dolphindesignworks.com`. The domain's DNS must be on Cloudflare.
+GA4 and the Meta Pixel load only after a visitor accepts the cookie banner (`src/components/Consent.astro`).
+The contact form posts to Web3Forms with hCaptcha (`src/components/ContactForm.astro`).
 
-### Netlify
-1. *Add new project → Import an existing project*, then pick this repo. The build settings are detected automatically.
-2. Leave `web3formsKey` empty and Netlify Forms is used. Enable form detection and add an email notification under *Forms*. You can also use Web3Forms here.
-3. Add the domain under *Domain management*.
+## Search Console
 
-### Vercel
-Import the repo. Redirects are in `vercel.json`. Use a Web3Forms key for the form.
-
-### Redirects
-`public/_redirects` sends old WordPress URLs (`/feed/`, `/category/...`, `/blog/`) to their new pages with 301s. Cloudflare Pages and Netlify both read it. Old `/?p=123` short links are redirected by a small script on the homepage, so they work on any host.
-
-## Analytics
-
-Google Analytics 4 and the Meta Pixel load only after a visitor accepts the cookie banner (`src/components/Consent.astro`). The IDs are in `src/data/site.ts`.
-
-## Before switching DNS
-
-- Keep the WordPress site running until the new one is live and checked.
-- Submit `https://dolphindesignworks.com/sitemap-index.xml` in Google Search Console after launch.
+Submit `https://dolphindesignworks.com/sitemap.xml`.

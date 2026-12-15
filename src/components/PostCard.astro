@@ -5,7 +5,7 @@ interface Props { post: PostEntry }
 const { post } = Astro.props;
 const data = post.data as unknown as { title: string; description?: string; featured_image?: { id: string; src?: string; alt?: string } };
 const date = postDate(post);
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <article class="card group flex flex-col overflow-hidden">
   <a href={`/${post.id}/`} class="flex flex-1 flex-col">
