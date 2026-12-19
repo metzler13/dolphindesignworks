@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { site } from '../data/site';
 import { getPosts, postCategories, postDate, useHint } from '../lib/cms';
+import { faqSchema } from '../lib/faq';
 
 const slug = decodeSlug(Astro.params.slug);
 if (!slug) return Astro.rewrite('/404/');
@@ -77,6 +78,8 @@ if (kind === 'post') {
       ],
     },
   ];
+  const faq = faqSchema(d.content, url);
+  if (faq) jsonLd.push(faq);
 }
 ---
 <BaseLayout title={title} description={description} image={ogImage} type={kind === 'post' ? 'article' : 'website'} noindex={seo?.noIndex} jsonLd={jsonLd}>

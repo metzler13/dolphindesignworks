@@ -47,7 +47,34 @@ const formAttrs = useWeb3
   )}
   <button type="submit" class="btn-primary w-full sm:w-auto">Send message</button>
 </form>
-{useWeb3 && <script is:inline src="https://web3forms.com/client/script.js" async defer></script>}
+<script>
+  // Load Web3Forms (and the hCaptcha it pulls in) only when the form is about to scroll into view or
+  // someone starts typing in it. Loading it with the page kept phones busy and slowed the first paint.
+  const lazyForm = document.getElementById('contact-form');
+  if (lazyForm && lazyForm.querySelector('[data-captcha="true"]')) {
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      const s = document.createElement('script');
+      s.src = 'https://web3forms.com/client/script.js';
+      s.async = true;
+      document.body.appendChild(s);
+    };
+    lazyForm.addEventListener('focusin', load, { once: true });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          load();
+        }
+      }, { rootMargin: '800px 0px' });
+      io.observe(lazyForm);
+    } else {
+      load();
+    }
+  }
+</script>
 <script>
   // Send visitors back to the thank-you page on whichever address they're viewing (preview or live domain).
   const r = document.querySelector<HTMLInputElement>('#contact-form [data-redirect]');
