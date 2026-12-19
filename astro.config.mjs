@@ -27,6 +27,7 @@ export default defineConfig({
     '/blog-articles': publicPage,
     '/rss.xml': publicPage,
     '/sitemap.xml': publicPage,
+    '/llms.txt': publicPage,
     '/[slug]': publicPage,
   },
   integrations: [
