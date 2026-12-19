@@ -2,14 +2,15 @@
 // RankScore import screen: lists finished RankScore articles and turns one into an EmDash draft
 // blog post (text, headings, lists, tables, links, meta description and hero image).
 // Only signed-in EmDash editors and admins can use it; everyone else is sent to the admin login.
-import { canImport, hasServerKey } from '../../lib/rankscore';
+import { checkAccess, hasServerKey } from '../../lib/rankscore';
 
-if (!canImport(Astro)) {
-  return Astro.redirect(`/_emdash/admin/login?redirect=${encodeURIComponent('/rankscore-import/')}`, 302);
-}
 Astro.response.headers.set('Cache-Control', 'private, no-store');
 Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
-const serverKey = await hasServerKey();
+// No automatic redirect to the login page: if access can't be confirmed, say why and offer a link,
+// so a session problem can never turn into a sign-in loop.
+const access = await checkAccess(Astro);
+const serverKey = access.ok ? await hasServerKey() : false;
+const loginUrl = `/_emdash/admin/login?redirect=${encodeURIComponent('/rankscore-import/')}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -51,6 +52,22 @@ const serverKey = await hasServerKey();
       <a href="/_emdash/admin/">← Back to the EmDash admin</a>
     </header>
     <main>
+      {!access.ok && (
+        <section class="card">
+          <strong>Sign in to use the RankScore import</strong>
+          <p class="muted">This screen is for Dolphin Design Works editors and admins. <span id="denied-reason">{access.reason}</span></p>
+          <p class="muted" id="admin-session"></p>
+          <p class="row"><a class="link" href={loginUrl}>Sign in to EmDash</a> <span class="muted">·</span> <a class="link" href="/rankscore-import/">Reload this page</a></p>
+          <script is:inline>
+            fetch('/_emdash/api/auth/me', { credentials: 'same-origin' }).then(function (r) {
+              document.getElementById('admin-session').textContent = r.ok
+                ? 'Your EmDash admin session is active, so this page should have recognised you. Please tell Claude this message appeared.'
+                : 'You are not signed in to EmDash in this browser.';
+            });
+          </script>
+        </section>
+      )}
+      {access.ok && (<>
       <section class="card" id="key-card" data-server-key={serverKey ? 'true' : 'false'}>
         <strong>RankScore API key</strong>
         <p class="muted" id="key-server" class:list={[{ hidden: !serverKey }]}>Using the key saved on the server (Cloudflare secret <code>RANKSCORE_API_KEY</code>).</p>
@@ -83,10 +100,11 @@ const serverKey = await hasServerKey();
         </table>
       </section>
 
+      </>)}
       <p class="muted">Tip: bookmark this page. After importing, open the draft to add an SEO title, check the text and images, then publish.</p>
     </main>
 
-    <script>
+    {access.ok && <script>
       type Summary = { id: string; title: string; slug?: string; keyword?: string };
       type Draft = { title: string; slug: string; description: string; content: unknown[]; keyword: string; hasImage: boolean };
       type Post = { id: string; slug: string | null; status?: string };
@@ -327,6 +345,6 @@ const serverKey = await hasServerKey();
       showKeyState();
       loadCategories();
       loadList();
-    </script>
+    </script>}
   </body>
 </html>

@@ -19,9 +19,47 @@ export type RankScoreArticle = RankScoreSummary & {
 
 type Ctx = APIContext | AstroGlobal;
 
-export function canImport(ctx: Ctx): boolean {
-  const user = ctx.locals.user as { role?: number } | undefined;
-  return typeof user?.role === 'number' && user.role >= EDITOR_ROLE;
+const ROLE_NAMES: Record<string, number> = { SUBSCRIBER: 10, CONTRIBUTOR: 20, AUTHOR: 30, EDITOR: 40, ADMIN: 50 };
+const toLevel = (role: unknown) =>
+  typeof role === 'number' ? role : typeof role === 'string' ? (ROLE_NAMES[role.toUpperCase()] ?? Number(role)) : NaN;
+
+export type AccessCheck = { ok: boolean; reason: string };
+
+/**
+ * Editors and admins only. Uses the user EmDash's middleware put on locals when it's there;
+ * otherwise reads the signed-in user from the Astro session and checks their role in the
+ * database, the same way EmDash does for its admin.
+ */
+export async function checkAccess(ctx: Ctx): Promise<AccessCheck> {
+  const localUser = ctx.locals.user as { role?: unknown; disabled?: boolean } | undefined;
+  if (localUser) {
+    return toLevel(localUser.role) >= EDITOR_ROLE && !localUser.disabled
+      ? { ok: true, reason: 'signed in' }
+      : { ok: false, reason: 'Your account needs the Editor or Admin role.' };
+  }
+  let sessionUser: { id?: string } | undefined;
+  try {
+    sessionUser = (await ctx.session?.get('user')) as { id?: string } | undefined;
+  } catch {
+    sessionUser = undefined;
+  }
+  if (!sessionUser?.id) return { ok: false, reason: 'No signed-in session found.' };
+  const db = (ctx.locals as { emdash?: { db?: any } }).emdash?.db;
+  if (!db) return { ok: false, reason: 'Signed in, but the database was not available.' };
+  try {
+    const row = await db.selectFrom('users').select(['role', 'disabled']).where('id', '=', sessionUser.id).executeTakeFirst();
+    if (!row) return { ok: false, reason: 'Signed-in user not found.' };
+    if (row.disabled === 1 || row.disabled === true) return { ok: false, reason: 'This account is disabled.' };
+    return toLevel(row.role) >= EDITOR_ROLE
+      ? { ok: true, reason: 'signed in (session)' }
+      : { ok: false, reason: 'Your account needs the Editor or Admin role.' };
+  } catch {
+    return { ok: false, reason: 'Could not check your account.' };
+  }
+}
+
+export async function canImport(ctx: Ctx): Promise<boolean> {
+  return (await checkAccess(ctx)).ok;
 }
 
 /** JSON or plain error response that is never cached. */

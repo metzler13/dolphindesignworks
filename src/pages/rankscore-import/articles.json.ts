@@ -3,7 +3,7 @@ import type { APIContext } from 'astro';
 import { canImport, listArticles, RankScoreError, reply } from '../../lib/rankscore';
 
 export async function GET(context: APIContext) {
-  if (!canImport(context)) return reply({ error: 'Sign in to the EmDash admin first.' }, 401);
+  if (!(await canImport(context))) return reply({ error: 'Sign in to the EmDash admin first.' }, 401);
   try {
     return reply({ articles: await listArticles(context) });
   } catch (e) {

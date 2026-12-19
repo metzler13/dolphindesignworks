@@ -3,7 +3,7 @@ import type { APIContext } from 'astro';
 import { canImport, getArticle, RankScoreError, reply, toDraft } from '../../lib/rankscore';
 
 export async function GET(context: APIContext) {
-  if (!canImport(context)) return reply({ error: 'Sign in to the EmDash admin first.' }, 401);
+  if (!(await canImport(context))) return reply({ error: 'Sign in to the EmDash admin first.' }, 401);
   const id = context.url.searchParams.get('id');
   if (!id) return reply({ error: 'Missing article id.' }, 400);
   try {
