@@ -30,7 +30,7 @@ type Data = {
   seo_title?: string;
   description?: string;
   content?: unknown[];
-  featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number };
+  featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number; meta?: { storageKey?: string } };
 };
 const d = entry.data as unknown as Data;
 const seo = getContentSeo(entry as never);
@@ -42,7 +42,10 @@ const withBrand = (t: string) => (`${t} | ${site.name}` .length <= 60 ? `${t} | 
 const seoTitle = seo?.title && seo.title !== d.title ? seo.title : undefined;
 const title = seoTitle || d.seo_title || (kind === 'post' ? withBrand(d.title) : `${d.title} | ${site.name}`);
 const description = seo?.description || d.description || site.description;
-const ogImage = seo?.image || d.featured_image?.src;
+// Images picked in the admin's media library are stored by id with no src, so build the media URL for sharing.
+const fi = d.featured_image;
+const fiKey = fi?.meta?.storageKey || fi?.id;
+const ogImage = seo?.image || fi?.src || (fiKey ? `/_emdash/api/media/file/${fiKey}` : undefined);
 
 let related: Awaited<ReturnType<typeof getPosts>> = [];
 let jsonLd: Record<string, unknown>[] | undefined;
