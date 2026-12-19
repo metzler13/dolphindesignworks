@@ -42,6 +42,7 @@ export const nav = [
   { label: 'Process', href: '/#how' },
   { label: 'Work', href: '/#projects' },
   { label: 'Testimonials', href: '/#clients' },
+  { label: 'Blog', href: '/blog-articles/' },
 ];
 
 export const heroPoints = ['Local Ohio Business', 'Daily Website Backup', 'Web Hosting Services'];

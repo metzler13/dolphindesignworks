@@ -16,7 +16,7 @@ Sign in at **https://dolphindesignworks.com/_emdash/admin/** with your passkey (
 | **Pages** | Privacy Policy, Terms of Service, and any new page (served at `/<slug>/`) |
 
 Edit, then **Publish**. Changes appear on the site within seconds, because publishing clears the cached page.
-Posts are not linked from the menu (by choice); the list is at `/blog-articles/`.
+The post list is at `/blog-articles/`, linked as **Blog** in the header menu.
 
 ## Changing code
 
