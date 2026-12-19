@@ -49,4 +49,4 @@ These Terms shall be governed by and construed in accordance with the laws of th
 If you have any questions about these Terms of Service, please contact us:
 
 -   **Email:** domains@dolphindesignworks.com
--   **Phone:** 614-524.4430
+-   **Phone:** 614.679.4839

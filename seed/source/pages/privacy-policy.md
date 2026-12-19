@@ -63,4 +63,4 @@ We may update this Privacy Policy from time to time. Updates will be posted with
 If you have any questions about this Privacy Policy, please contact us:
 
 -   **Email:** domains@dolphindesignworks.com
--   **Phone:** 614-524.4430
+-   **Phone:** 614.679.4839
