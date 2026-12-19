@@ -1,0 +1,332 @@
+---
+// RankScore import screen: lists finished RankScore articles and turns one into an EmDash draft
+// blog post (text, headings, lists, tables, links, meta description and hero image).
+// Only signed-in EmDash editors and admins can use it; everyone else is sent to the admin login.
+import { canImport, hasServerKey } from '../../lib/rankscore';
+
+if (!canImport(Astro)) {
+  return Astro.redirect(`/_emdash/admin/login?redirect=${encodeURIComponent('/rankscore-import/')}`, 302);
+}
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+const serverKey = await hasServerKey();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Import from RankScore · Dolphin Design Works</title>
+    <link rel="icon" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: light; --navy: #0a2540; --line: #e3e8ef; --muted: #5b6676; --ok: #13795b; --bad: #b42318; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1a2433; background: #f6f8fb; }
+      header { background: var(--navy); color: #fff; padding: 14px 24px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+      header a { color: #cfe3ff; text-decoration: none; font-weight: 600; }
+      main { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+      h1 { font-size: 22px; margin: 0; }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 18px; }
+      .muted { color: var(--muted); }
+      .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+      input[type=password], input[type=text], select { font: inherit; padding: 8px 10px; border: 1px solid #cfd8e3; border-radius: 8px; min-width: 280px; }
+      button { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; background: var(--navy); color: #fff; }
+      button.secondary { background: #e9eef5; color: var(--navy); }
+      button:disabled { opacity: .55; cursor: default; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: middle; }
+      th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 0; }
+      .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #e7f6ef; color: var(--ok); white-space: nowrap; }
+      .msg { margin: 8px 0 0; font-weight: 600; }
+      .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+      .status { font-size: 13px; margin-top: 4px; }
+      a.link { color: #0b5cad; font-weight: 600; }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Import from RankScore</h1>
+      <a href="/_emdash/admin/">← Back to the EmDash admin</a>
+    </header>
+    <main>
+      <section class="card" id="key-card" data-server-key={serverKey ? 'true' : 'false'}>
+        <strong>RankScore API key</strong>
+        <p class="muted" id="key-server" class:list={[{ hidden: !serverKey }]}>Using the key saved on the server (Cloudflare secret <code>RANKSCORE_API_KEY</code>).</p>
+        <div id="key-browser" class:list={[{ hidden: serverKey }]}>
+          <p class="muted">Generate one in RankScore under <b>Integrations → API → Generate API key</b>, then paste it here. It's kept only in this browser and sent only to your own site.</p>
+          <div class="row">
+            <input type="password" id="key-input" placeholder="Paste your RankScore API key" autocomplete="off" />
+            <button id="key-save">Save key</button>
+            <button class="secondary hidden" id="key-forget">Forget key</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row" style="justify-content: space-between;">
+          <div>
+            <strong>Finished RankScore articles</strong>
+            <div class="muted">Each import becomes a <b>draft</b> blog post. Nothing goes live until you publish it in the admin.</div>
+          </div>
+          <div class="row">
+            <label class="muted" for="category">Category</label>
+            <select id="category"><option value="">None (set later)</option></select>
+            <button class="secondary" id="refresh">Refresh list</button>
+          </div>
+        </div>
+        <p class="msg" id="list-msg"></p>
+        <table id="table" class="hidden">
+          <thead><tr><th>Article</th><th>Target keyword</th><th style="width: 190px;"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+
+      <p class="muted">Tip: bookmark this page. After importing, open the draft to add an SEO title, check the text and images, then publish.</p>
+    </main>
+
+    <script>
+      type Summary = { id: string; title: string; slug?: string; keyword?: string };
+      type Draft = { title: string; slug: string; description: string; content: unknown[]; keyword: string; hasImage: boolean };
+      type Post = { id: string; slug: string | null; status?: string };
+
+      const KEY_STORE = 'rankscore-api-key';
+      const keyCard = document.getElementById('key-card') as HTMLElement;
+      const serverKey = keyCard.dataset.serverKey === 'true';
+      const keyInput = document.getElementById('key-input') as HTMLInputElement;
+      const keySave = document.getElementById('key-save') as HTMLButtonElement;
+      const keyForget = document.getElementById('key-forget') as HTMLButtonElement;
+      const listMsg = document.getElementById('list-msg') as HTMLElement;
+      const table = document.getElementById('table') as HTMLElement;
+      const rows = document.getElementById('rows') as HTMLElement;
+      const category = document.getElementById('category') as HTMLSelectElement;
+      const refresh = document.getElementById('refresh') as HTMLButtonElement;
+
+      const store = {
+        get: () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } },
+        set: (v: string) => { try { localStorage.setItem(KEY_STORE, v); } catch { /* private mode */ } },
+        clear: () => { try { localStorage.removeItem(KEY_STORE); } catch { /* private mode */ } },
+      };
+      let browserKey = store.get();
+
+      function setMsg(el: HTMLElement, text: string, kind: '' | 'ok' | 'bad' = '') {
+        el.textContent = text;
+        el.className = `msg ${kind}`.trim();
+      }
+
+      function slugify(s: string) {
+        return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, '')
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90).replace(/-+$/g, '');
+      }
+
+      // Calls to this site's RankScore helpers carry the browser-held key (if there's no server key).
+      async function rs(path: string) {
+        const headers: Record<string, string> = { Accept: 'application/json' };
+        if (!serverKey && browserKey) headers['X-RankScore-Key'] = browserKey;
+        return fetch(path, { headers, credentials: 'same-origin' });
+      }
+
+      // EmDash admin API, the same calls the admin app makes (session cookie + CSRF header).
+      async function emdash(method: string, path: string, body?: unknown) {
+        const res = await fetch(`/_emdash/api${path}`, {
+          method,
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json', 'X-EmDash-Request': '1', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json?.error?.message || `EmDash returned ${res.status}`);
+        return json.data;
+      }
+
+      async function existingPosts(): Promise<Map<string, Post>> {
+        const map = new Map<string, Post>();
+        let cursor: string | undefined;
+        for (let i = 0; i < 20; i++) {
+          const q = new URLSearchParams({ limit: '100', status: 'all' });
+          if (cursor) q.set('cursor', cursor);
+          const data = await emdash('GET', `/content/posts?${q}`);
+          for (const p of data.items as Post[]) if (p.slug) map.set(p.slug, p);
+          cursor = data.nextCursor;
+          if (!cursor) break;
+        }
+        return map;
+      }
+
+      async function loadCategories() {
+        try {
+          const data = await emdash('GET', '/taxonomies/category/terms');
+          const terms = (data.terms ?? data.items ?? data) as { slug: string; label?: string; name?: string }[];
+          for (const t of Array.isArray(terms) ? terms : []) {
+            const o = document.createElement('option');
+            o.value = t.slug;
+            o.textContent = t.label || t.name || t.slug;
+            category.append(o);
+          }
+        } catch {
+          category.disabled = true;
+        }
+      }
+
+      function editLink(post: Post) {
+        return `/_emdash/admin/content/posts/${encodeURIComponent(post.id)}`;
+      }
+
+      function renderRow(a: Summary, posts: Map<string, Post>) {
+        const tr = document.createElement('tr');
+        const slug = slugify(a.slug || a.title);
+        const existing = posts.get(slug);
+        const title = document.createElement('td');
+        title.innerHTML = `<strong></strong><div class="status muted"></div>`;
+        (title.querySelector('strong') as HTMLElement).textContent = a.title;
+        const status = title.querySelector('.status') as HTMLElement;
+        status.textContent = `/${slug}/`;
+        const kw = document.createElement('td');
+        kw.className = 'muted';
+        kw.textContent = a.keyword || '—';
+        const action = document.createElement('td');
+        if (existing) {
+          action.innerHTML = `<span class="badge">Imported</span> <a class="link" target="_top">Open</a>`;
+          (action.querySelector('a') as HTMLAnchorElement).href = editLink(existing);
+        } else {
+          const btn = document.createElement('button');
+          btn.textContent = 'Import as draft';
+          btn.addEventListener('click', () => importArticle(a, btn, status, action));
+          action.append(btn);
+        }
+        tr.append(title, kw, action);
+        return tr;
+      }
+
+      async function loadList() {
+        if (!serverKey && !browserKey) {
+          table.classList.add('hidden');
+          setMsg(listMsg, 'Paste your RankScore API key above to see your articles.');
+          return;
+        }
+        refresh.disabled = true;
+        setMsg(listMsg, 'Loading your RankScore articles…');
+        try {
+          const [res, posts] = await Promise.all([rs('/rankscore-import/articles.json'), existingPosts()]);
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || `Error ${res.status}`);
+          const articles = json.articles as Summary[];
+          rows.replaceChildren(...articles.map((a) => renderRow(a, posts)));
+          table.classList.toggle('hidden', articles.length === 0);
+          setMsg(listMsg, articles.length ? '' : 'No finished articles in RankScore yet.');
+        } catch (e) {
+          table.classList.add('hidden');
+          setMsg(listMsg, e instanceof Error ? e.message : 'Something went wrong.', 'bad');
+        } finally {
+          refresh.disabled = false;
+        }
+      }
+
+      async function uploadHeroImage(a: Summary, alt: string) {
+        const res = await rs(`/rankscore-import/image.bin?id=${encodeURIComponent(a.id)}`);
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        const filename = `${slugify(a.title).slice(0, 60) || 'rankscore'}.${(blob.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg')}`;
+        const form = new FormData();
+        form.append('file', blob, filename);
+        if (alt) form.append('alt', alt);
+        const up = await fetch('/_emdash/api/media', { method: 'POST', credentials: 'same-origin', headers: { 'X-EmDash-Request': '1' }, body: form });
+        const json = await up.json().catch(() => ({}));
+        if (!up.ok) throw new Error(json?.error?.message || 'The hero image could not be uploaded.');
+        const item = json.data.item;
+        // Same shape the admin stores when you pick an image from the media library.
+        return {
+          id: item.id,
+          provider: 'local',
+          alt: item.alt || alt || '',
+          width: item.width,
+          height: item.height,
+          filename: item.filename,
+          mimeType: item.mimeType,
+          blurhash: item.blurhash ?? item.meta?.blurhash,
+          dominantColor: item.dominantColor ?? item.meta?.dominantColor,
+          meta: { ...(item.meta || {}), storageKey: item.storageKey },
+        };
+      }
+
+      async function importArticle(a: Summary, btn: HTMLButtonElement, status: HTMLElement, cell: HTMLElement) {
+        btn.disabled = true;
+        const step = (t: string) => { btn.textContent = t; };
+        try {
+          step('Fetching…');
+          const res = await rs(`/rankscore-import/article.json?id=${encodeURIComponent(a.id)}`);
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.error || `Error ${res.status}`);
+          const draft = json.draft as Draft;
+
+          // Don't create a second post if this slug is already taken.
+          const posts = await existingPosts();
+          const taken = posts.get(draft.slug);
+          if (taken) {
+            cell.innerHTML = `<span class="badge">Imported</span> <a class="link">Open</a>`;
+            (cell.querySelector('a') as HTMLAnchorElement).href = editLink(taken);
+            return;
+          }
+
+          let featured = null;
+          if (draft.hasImage) {
+            step('Uploading image…');
+            featured = await uploadHeroImage(a, draft.title);
+          }
+
+          step('Creating draft…');
+          const body: Record<string, unknown> = {
+            slug: draft.slug,
+            status: 'draft',
+            data: {
+              title: draft.title,
+              description: draft.description,
+              post_date: new Date().toISOString(),
+              content: draft.content,
+              ...(featured ? { featured_image: featured } : {}),
+            },
+            ...(draft.description ? { seo: { description: draft.description } } : {}),
+            ...(category.value ? { taxonomies: { category: [category.value] } } : {}),
+          };
+          const created = await emdash('POST', '/content/posts', body);
+          const post = (created.item ?? created) as Post;
+          cell.innerHTML = `<span class="badge">Draft created</span> <a class="link">Open draft</a>`;
+          (cell.querySelector('a') as HTMLAnchorElement).href = editLink(post);
+          status.textContent = `/${draft.slug}/ · ${featured ? 'with featured image' : 'no featured image'}`;
+        } catch (e) {
+          btn.disabled = false;
+          btn.textContent = 'Try again';
+          status.textContent = e instanceof Error ? e.message : 'Import failed.';
+          status.style.color = 'var(--bad)';
+        }
+      }
+
+      function showKeyState() {
+        keyForget.classList.toggle('hidden', !browserKey);
+        keyInput.placeholder = browserKey ? 'Key saved in this browser' : 'Paste your RankScore API key';
+      }
+
+      keySave.addEventListener('click', () => {
+        const v = keyInput.value.trim();
+        if (!v) return;
+        browserKey = v;
+        store.set(v);
+        keyInput.value = '';
+        showKeyState();
+        loadList();
+      });
+      keyForget.addEventListener('click', () => {
+        browserKey = '';
+        store.clear();
+        showKeyState();
+        loadList();
+      });
+      refresh.addEventListener('click', loadList);
+
+      showKeyState();
+      loadCategories();
+      loadList();
+    </script>
+  </body>
+</html>

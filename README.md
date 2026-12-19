@@ -68,3 +68,13 @@ The contact form posts to Web3Forms with hCaptcha (`src/components/ContactForm.a
 ## Search Console
 
 Submit `https://dolphindesignworks.com/sitemap.xml`.
+
+## Importing articles from RankScore
+
+Finished RankScore articles can be pulled in as EmDash drafts at **`/rankscore-import/`** (sign in to the admin first; editors and admins only).
+
+- **API key:** generate one in RankScore under *Integrations → API*. Either paste it on the import screen (kept only in that browser), or add it to the Worker as a Cloudflare secret named `RANKSCORE_API_KEY` so every browser can use it.
+- **Import as draft** copies the title, slug, meta description (into the SEO panel and the post summary), the article text with headings, lists, tables and links, and the hero image (into the media library, set as the featured image). Optionally pick a category first.
+- Articles whose slug already exists show as **Imported**, so nothing is created twice.
+- RankScore has no SEO title, so add one in the draft's SEO panel, check the text, then publish.
+- Code: `src/lib/rankscore.ts` and `src/pages/rankscore-import/`.

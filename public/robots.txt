@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /thanks/
 Disallow: /_emdash/
+Disallow: /rankscore-import/
 
 Sitemap: https://dolphindesignworks.com/sitemap.xml
