@@ -37,6 +37,10 @@ const securityHeaders = {
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname, searchParams } = context.url;
+  // One canonical host: www (pages and admin alike) goes to the apex, where passkeys are registered.
+  if (context.url.hostname === 'www.dolphindesignworks.com') {
+    return context.redirect(`https://dolphindesignworks.com${pathname}${context.url.search}`, 301);
+  }
   if (!pathname.startsWith('/_emdash/')) {
     const id = pathname === '/' ? (searchParams.get('p') ?? searchParams.get('page_id')) : null;
     const target = exact[pathname] ?? prefixes.find(([p]) => pathname.startsWith(p))?.[1] ?? (id ? legacyIds[id] : undefined);
