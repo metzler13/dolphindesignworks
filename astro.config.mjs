@@ -37,6 +37,8 @@ export default defineConfig({
       storage: r2({ binding: 'MEDIA' }),
       // Editor toolbar loads in the browser, so it still works on cached pages.
       toolbar: 'client',
+      // Pins passkeys to the apex domain so the admin works the same however it is reached.
+      siteUrl: 'https://dolphindesignworks.com',
     }),
   ],
   vite: { plugins: [tailwindcss()] },
