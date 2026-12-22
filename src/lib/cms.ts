@@ -132,3 +132,13 @@ export function postCategories(post: PostEntry): string[] {
   const terms = (post.data as Row & { terms?: Record<string, { label: string }[]> }).terms;
   return terms?.category?.map((t) => t.label) ?? [];
 }
+
+/** URL-safe slug for a category label (used by the blog filter's ?category= links). */
+export function categorySlug(label: string): string {
+  return label.toLowerCase().replace(/&/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/** True when a post was published within the last `days` days (drives the "New" badges). */
+export function isRecent(post: PostEntry, days = 30): boolean {
+  return Date.now() - postDate(post).getTime() <= days * 24 * 60 * 60 * 1000;
+}

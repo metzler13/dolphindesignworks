@@ -4,8 +4,10 @@ import { Image as CmsImage } from 'emdash/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
+import BlogPromo from '../components/BlogPromo.astro';
+import LatestPostBar from '../components/LatestPostBar.astro';
 import { projects as fallbackProjects } from '../data/site';
-import { getContact, getHomepage, getProjects, getTestimonials } from '../lib/cms';
+import { getContact, getHomepage, getPosts, getProjects, getTestimonials } from '../lib/cms';
 import headshot from '../assets/uploads/2025-09-rick-headshot-gray-polo-home-office.png';
 import monitor from '../assets/uploads/2025-09-monitor-with-logo.jpg';
 // All text below comes from EmDash (admin > Homepage & contact, Projects, Testimonials).
@@ -13,9 +15,11 @@ const home = await getHomepage(Astro);
 const contact = await getContact(Astro);
 const cmsProjects = await getProjects(Astro);
 const testimonials = await getTestimonials(Astro);
+const latestPosts = await getPosts(Astro, 3);
 const projectCount = cmsProjects.length || fallbackProjects.length;
 ---
 <BaseLayout>
+  <LatestPostBar slot="announcement" post={latestPosts[0]} />
   <!-- Hero -->
   <section class="relative overflow-hidden bg-navy-900 text-white">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(247,111,0,0.28),transparent_60%),radial-gradient(40rem_30rem_at_-10%_110%,rgba(26,61,120,0.9),transparent_60%)]"></div>
@@ -158,6 +162,9 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
       </div>
     </div>
   </section>
+
+  <!-- Latest articles (from EmDash > Blog posts) -->
+  <BlogPromo posts={latestPosts} />
 
   <!-- Testimonials -->
   <section id="clients" class="py-20 sm:py-24">

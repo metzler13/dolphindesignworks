@@ -1,0 +1,70 @@
+---
+// "From the blog" homepage section (design: Option A): the newest post as a large card,
+// the next two as compact cards, and links to the blog. Updates itself whenever a post is published.
+import { Image as CmsImage } from 'emdash/ui';
+import Icon from './Icon.astro';
+import { isRecent, postCategories, postDate, type PostEntry } from '../lib/cms';
+interface Props { posts: PostEntry[] }
+const { posts } = Astro.props;
+const [lead, ...rest] = posts;
+const more = rest.slice(0, 2);
+type Data = { title: string; description?: string; featured_image?: { id: string; src?: string; alt?: string } };
+const d = (p: PostEntry) => p.data as unknown as Data;
+const fmt = (p: PostEntry, year = true) =>
+  postDate(p).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+const cat = (p: PostEntry) => postCategories(p)[0];
+---
+{lead && (
+  <section id="blog" aria-labelledby="blog-heading" class="bg-bg-muted py-20 sm:py-24">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="eyebrow">From the blog</p>
+          <h2 id="blog-heading" class="section-title mt-2">Practical advice for Central Ohio organizations</h2>
+          <p class="mt-4 text-lg text-fg-muted">Plain-spoken tips on websites, hosting and getting found online, written for small businesses, churches and nonprofits.</p>
+        </div>
+        <a href="/blog-articles/" class="inline-flex items-center gap-1.5 font-extrabold text-accent-ink hover:underline hover:underline-offset-4">See all articles <Icon name="arrow" class="size-5" /></a>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[7fr_5fr]">
+        <article class="card group flex flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(15,43,89,0.12)]">
+          <a href={`/${lead.id}/`} class="flex flex-1 flex-col">
+            <div class="relative">
+              {d(lead).featured_image
+                ? <CmsImage image={d(lead).featured_image!} alt="" width={960} height={540} sizes="(min-width: 1024px) 55vw, 90vw" class="aspect-[16/9] w-full object-cover" />
+                : <div class="grid aspect-[16/9] w-full place-items-center bg-navy-900 text-brand"><Icon name="pencil" class="size-12" /></div>}
+              {isRecent(lead) && <span class="absolute left-5 top-5 rounded-full bg-brand px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-navy-950">New</span>}
+            </div>
+            <div class="flex flex-1 flex-col gap-3 p-7 sm:p-8">
+              <p class="text-xs font-bold uppercase tracking-wider text-accent-ink">{cat(lead) ? `${cat(lead)} · ` : ''}<time datetime={postDate(lead).toISOString()}>{fmt(lead)}</time></p>
+              <h3 class="text-2xl font-semibold leading-tight text-navy-800 group-hover:text-accent-ink sm:text-3xl dark:text-white">{d(lead).title}</h3>
+              {d(lead).description && <p class="line-clamp-3 text-fg-muted">{d(lead).description}</p>}
+              <span class="btn-primary mt-auto self-start">Read the article <Icon name="arrow" class="size-5" /></span>
+            </div>
+          </a>
+        </article>
+
+        <div class="flex flex-col gap-6">
+          {more.map((p) => (
+            <article class="card group transition duration-200 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(15,43,89,0.12)]">
+              <a href={`/${p.id}/`} class="flex items-start gap-5 p-6">
+                {d(p).featured_image
+                  ? <CmsImage image={d(p).featured_image!} alt="" width={224} height={168} sizes="112px" class="h-21 w-28 flex-none rounded-xl object-cover" />
+                  : <div class="grid h-21 w-28 flex-none place-items-center rounded-xl bg-navy-800 text-brand"><Icon name="pencil" class="size-8" /></div>}
+                <div class="flex min-w-0 flex-col gap-2">
+                  <p class="text-[0.7rem] font-bold uppercase tracking-wider text-accent-ink">{cat(p) ? `${cat(p)} · ` : ''}<time datetime={postDate(p).toISOString()}>{fmt(p, false)}</time></p>
+                  <h3 class="text-lg font-semibold leading-snug text-navy-800 group-hover:text-accent-ink dark:text-white">{d(p).title}</h3>
+                  <span class="text-sm font-extrabold text-accent-ink">Read article →</span>
+                </div>
+              </a>
+            </article>
+          ))}
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-brand-soft px-6 py-5">
+            <span class="font-bold text-navy-800">Articles on web design, hosting and maintenance</span>
+            <a href="/blog-articles/" class="font-extrabold text-brand-ink hover:underline hover:underline-offset-4">Browse by topic →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

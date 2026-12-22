@@ -87,6 +87,7 @@ const schemas = [org, website, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [j
     <script type="application/ld+json" set:html={JSON.stringify(schemas)} />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <slot name="announcement" />
     <Header contact={contact} />
     <main id="main" class="flex-1"><slot /></main>
     <Footer contact={contact} />

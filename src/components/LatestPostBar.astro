@@ -1,0 +1,19 @@
+---
+// Slim "New article" bar shown above the header on the homepage (design: Option B).
+// It always points at the newest published post; it hides itself once that post is older than 30 days.
+import Icon from './Icon.astro';
+import { isRecent, type PostEntry } from '../lib/cms';
+interface Props { post?: PostEntry }
+const { post } = Astro.props;
+const show = post && isRecent(post);
+const title = post ? (post.data as { title?: string }).title : '';
+---
+{show && (
+  <a href={`/${post!.id}/`} class="group block bg-brand-soft px-4 py-2.5 text-navy-800 sm:px-6">
+    <span class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm sm:text-base">
+      <span class="rounded-full bg-brand px-3 py-0.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy-950">New article</span>
+      <span class="font-bold group-hover:underline group-hover:underline-offset-4">{title}</span>
+      <span class="inline-flex items-center gap-1 font-extrabold text-brand-ink">Read it <Icon name="arrow" class="size-4" /></span>
+    </span>
+  </a>
+)}
