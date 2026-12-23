@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+/* Set by an inline script in BaseLayout: collapse content only when JavaScript can expand it again. */
+@custom-variant js (&:where(.js, .js *));
 @import '@fontsource-variable/oswald';
 @import '@fontsource-variable/nunito';
 
@@ -26,6 +28,7 @@
   --color-fg: #16202f;
   --color-fg-muted: #4a5568;
   --color-line: #e2e6ee;
+  --color-field-line: #7f8aa0;  /* form boxes: at least 3:1 against the card */
   --color-accent-ink: var(--color-brand-ink);
 }
 
@@ -37,6 +40,7 @@
     --color-fg: #e8edf5;
     --color-fg-muted: #a9b4c7;
     --color-line: #22355a;
+    --color-field-line: #6b7fa6;
     --color-accent-ink: #ff9a47;
   }
 }
@@ -49,6 +53,7 @@
   }
   body {
     @apply bg-bg text-fg font-sans antialiased;
+    overflow-wrap: break-word;
   }
   h1, h2, h3, h4 {
     @apply font-display tracking-tight text-balance;
@@ -86,5 +91,16 @@
     @apply rounded-2xl border border-line bg-card;
   }
 @utility field {
-    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-fg placeholder:text-fg-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+    @apply w-full rounded-xl border border-field-line bg-bg px-4 py-3 text-fg placeholder:text-fg-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+/* Text link with a 44px tap area. */
+@utility tap {
+    @apply inline-flex min-h-11 items-center;
+  }
+/* Body copy: 17px on phones, 16px from sm up. */
+@utility copy {
+    font-size: 1.0625rem;
+    @variant sm {
+      font-size: 1rem;
+    }
   }

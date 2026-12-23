@@ -62,6 +62,7 @@ const schemas = [org, website, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [j
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="preload" href={oswaldLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={nunitoLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

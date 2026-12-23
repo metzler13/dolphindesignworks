@@ -264,7 +264,7 @@ const homepage = [{
   status: 'published',
   data: {
     title: 'Homepage',
-    hero_eyebrow: 'More than 20 years of experience',
+    hero_eyebrow: '20+ years of web design',
     hero_highlight: 'Affordable',
     hero_title: 'Web Design',
     hero_subtitle: 'for Central Ohio Small Businesses',

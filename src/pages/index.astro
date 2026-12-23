@@ -16,6 +16,11 @@ const contact = await getContact(Astro);
 const cmsProjects = await getProjects(Astro);
 const testimonials = await getTestimonials(Astro);
 const latestPosts = await getPosts(Astro, 3);
+// Long pages are tiring on a phone, so phones start with 3 projects (6 on larger screens) and shortened quotes.
+const LONG_QUOTE = 280;
+const moreClass = (i: number) => (i >= 6 ? 'project-more js:hidden' : i >= 3 ? 'project-more js:max-sm:hidden' : '');
+// Ask for screenshots at their own proportions: the image service crops to the center otherwise and cuts off headlines.
+const shotHeight = (s: { width?: number; height?: number }) => (s.width && s.height ? Math.round((800 * s.height) / s.width) : 400);
 const projectCount = cmsProjects.length || fallbackProjects.length;
 ---
 <BaseLayout>
@@ -23,14 +28,14 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
   <!-- Hero -->
   <section class="relative overflow-hidden bg-navy-900 text-white">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_30rem_at_85%_-10%,rgba(247,111,0,0.28),transparent_60%),radial-gradient(40rem_30rem_at_-10%_110%,rgba(26,61,120,0.9),transparent_60%)]"></div>
-    <div class="container-x relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
+    <div class="container-x relative grid grid-cols-1 items-center gap-12 pb-16 pt-5 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
       <div>
         <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand">{home.heroEyebrow}</p>
-        <h1 class="mt-4 text-5xl font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
+        <h1 class="mt-2 text-[2.75rem] sm:mt-4 font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
           <span class="text-brand">{home.heroHighlight}</span> {home.heroTitle} <span class="block text-3xl font-medium text-white/90 sm:text-4xl lg:text-5xl mt-2">{home.heroSubtitle}</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{home.heroIntro}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <p class="mt-4 max-w-xl text-[1.0625rem] leading-normal text-white/80 sm:mt-6 sm:text-lg sm:leading-relaxed">{home.heroIntro}</p>
+        <div class="mt-5 flex flex-wrap gap-3 sm:mt-8">
           <a href="#contact" class="btn-primary">Get a free quote <Icon name="arrow" class="size-5" /></a>
           <a href="#projects" class="btn-ghost">See our work</a>
         </div>
@@ -48,8 +53,8 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
   </section>
 
   <!-- Who we are -->
-  <section id="who" class="py-20 sm:py-24">
-    <div class="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+  <section id="who" class="py-14 sm:py-24">
+    <div class="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
       <div class="relative mx-auto w-full max-w-sm lg:max-w-none">
         <Image src={headshot} alt="Rick Metzler, founder of Dolphin Design Works, in his home office" widths={[400, 640, 900]} sizes="(min-width: 1024px) 40vw, 90vw" class="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-xl" />
         <div class="absolute -bottom-5 right-4 rounded-2xl bg-brand px-5 py-3 text-navy-950 shadow-lg sm:right-8">
@@ -63,25 +68,27 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
         <div class="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
           {home.aboutParagraphs.map((p) => <p>{p}</p>)}
         </div>
-        <a href="#contact" class="mt-8 inline-flex items-center gap-2 font-bold text-accent-ink hover:underline">Let's talk about your project <Icon name="arrow" class="size-5" /></a>
+        <a href="#contact" class="tap mt-6 gap-2 font-bold text-accent-ink hover:underline">Let's talk about your project <Icon name="arrow" class="size-5" /></a>
       </div>
     </div>
   </section>
 
   <!-- Services -->
-  <section id="services" class="bg-bg-muted py-20 sm:py-24">
+  <section id="services" class="bg-bg-muted py-14 sm:py-24">
     <div class="container-x">
       <div class="max-w-2xl">
         <p class="eyebrow">Our services</p>
         <h2 class="section-title mt-2">{home.servicesHeading}</h2>
         <p class="mt-4 text-lg text-fg-muted">{home.servicesIntro}</p>
       </div>
-      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-10 grid grid-cols-1 gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {home.services.map((s) => (
-          <li class="card group p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5">
-            <span class="grid size-12 place-items-center rounded-xl bg-brand-soft text-brand-ink transition group-hover:bg-brand group-hover:text-navy-950 dark:bg-brand/15 dark:text-brand"><Icon name={s.icon} /></span>
-            <h3 class="mt-5 text-xl font-semibold text-navy-800 dark:text-white">{s.title}</h3>
-            <p class="mt-2 leading-relaxed text-fg-muted">{s.text}</p>
+          <li class="card group p-5 transition max-sm:flex max-sm:flex-wrap max-sm:gap-4 sm:p-7 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/5">
+            <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-ink transition group-hover:bg-brand group-hover:text-navy-950 dark:bg-brand/15 dark:text-brand"><Icon name={s.icon} /></span>
+            <div class="min-w-0 max-sm:flex-1 max-sm:basis-40">
+              <h3 class="text-xl font-semibold text-navy-800 sm:mt-5 dark:text-white">{s.title}</h3>
+              <p class="copy mt-1 leading-relaxed text-fg-muted sm:mt-2">{s.text}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -89,14 +96,14 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
   </section>
 
   <!-- Process -->
-  <section id="how" class="py-20 sm:py-24">
+  <section id="how" class="py-14 sm:py-24">
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Our process</p>
         <h2 class="section-title mt-2">{home.processHeading}</h2>
         <p class="mt-4 text-lg text-fg-muted">{home.processIntro}</p>
       </div>
-      <ol class="mt-14 grid gap-6 lg:grid-cols-3">
+      <ol class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
         {home.process.map((step, i) => (
           <li class="card relative p-7 pt-9">
             <span class="absolute -top-5 left-7 grid size-10 place-items-center rounded-full bg-navy-800 font-display text-lg font-semibold text-white ring-4 ring-bg">{i + 1}</span>
@@ -104,7 +111,7 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
               <Icon name={step.icon} class="size-7 text-accent-ink" />
               <h3 class="text-xl font-semibold text-navy-800 dark:text-white">{step.title}</h3>
             </div>
-            <p class="mt-3 leading-relaxed text-fg-muted">{step.text}</p>
+            <p class="copy mt-3 leading-relaxed text-fg-muted">{step.text}</p>
             <ul class="mt-5 space-y-2 border-t border-line pt-5 text-sm font-semibold">
               {step.points.map((p) => (<li class="flex items-center gap-2"><Icon name="check" class="size-4 text-accent-ink" />{p}</li>))}
             </ul>
@@ -115,7 +122,7 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
   </section>
 
   <!-- Projects -->
-  <section id="projects" class="bg-navy-900 py-20 text-white sm:py-24">
+  <section id="projects" class="bg-navy-900 py-14 text-white sm:py-24">
     <div class="container-x">
       <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
@@ -124,12 +131,12 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
           <p class="mt-4 text-lg text-white/75">{home.projectsIntro}</p>
         </div>
       </div>
-      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cmsProjects.length > 0 ? cmsProjects.map((p, i) => (
-          <li class={i >= 6 ? 'project-more hidden' : ''}>
+          <li class={moreClass(i)}>
             <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
               <div class="overflow-hidden">
-                {p.screenshot && <CmsImage image={p.screenshot} alt={p.screenshot.alt || `Homepage of the ${p.name} website`} width={800} height={500} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-105" />}
+                {p.screenshot && <CmsImage image={p.screenshot} alt={p.screenshot.alt || `Homepage of the ${p.name} website`} width={800} height={shotHeight(p.screenshot)} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[2/1] w-full object-cover object-left-top transition duration-500 group-hover:scale-105" />}
               </div>
               <div class="flex items-center justify-between gap-3 p-5">
                 <div>
@@ -141,10 +148,10 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
             </a>
           </li>
         )) : fallbackProjects.map((p, i) => (
-          <li class={i >= 6 ? 'project-more hidden' : ''}>
+          <li class={moreClass(i)}>
             <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
               <div class="overflow-hidden">
-                <Image src={p.image} alt={`Homepage of the ${p.name} website`} widths={[400, 640, 800]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+                <Image src={p.image} alt={`Homepage of the ${p.name} website`} widths={[400, 640, 800]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[2/1] w-full object-cover object-left-top transition duration-500 group-hover:scale-105" />
               </div>
               <div class="flex items-center justify-between gap-3 p-5">
                 <div>
@@ -157,7 +164,7 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
           </li>
         ))}
       </ul>
-      <div class="mt-10 text-center">
+      <div class="mt-10 hidden text-center js:block">
         <button type="button" id="more-projects" class="btn-ghost">Show all {projectCount} projects</button>
       </div>
     </div>
@@ -167,7 +174,7 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
   <BlogPromo posts={latestPosts} />
 
   <!-- Testimonials -->
-  <section id="clients" class="py-20 sm:py-24">
+  <section id="clients" class="py-14 sm:py-24">
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Testimonials</p>
@@ -175,13 +182,16 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
         <p class="mt-4 text-lg text-fg-muted">{home.testimonialsIntro}</p>
       </div>
       <ul class="mt-14 columns-1 gap-6 md:columns-2 lg:columns-3">
-        {testimonials.map((t) => (
+        {testimonials.map((t, i) => (
           <li class="card mb-6 break-inside-avoid p-7">
             <div class="flex items-center justify-between">
               <Icon name="quote" class="size-8 text-brand" />
-              <span class="text-brand" aria-label="5 out of 5 stars">★★★★★</span>
+              <span class="text-accent-ink" role="img" aria-label="5 out of 5 stars">★★★★★</span>
             </div>
-            <blockquote class="mt-4 leading-relaxed text-fg-muted">“{t.quote}”</blockquote>
+            <blockquote id={`quote-${i}`} class:list={['copy mt-4 leading-relaxed text-fg-muted', t.quote.length > LONG_QUOTE && 'js:max-sm:line-clamp-6']}>“{t.quote}”</blockquote>
+            {t.quote.length > LONG_QUOTE && (
+              <button type="button" data-expand-quote aria-expanded="false" aria-controls={`quote-${i}`} class="hidden min-h-11 items-center font-bold text-accent-ink js:max-sm:inline-flex"><span>Read more</span><span class="sr-only">&nbsp;of the testimonial from {t.name}</span></button>
+            )}
             <p class="mt-5 font-bold text-navy-800 dark:text-white">{t.name}</p>
             <p class="text-sm text-fg-muted">{t.role}</p>
           </li>
@@ -191,23 +201,23 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="bg-bg-muted py-20 sm:py-24">
+  <section id="contact" class="bg-bg-muted py-14 sm:py-24">
     <div class="container-x">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Contact</p>
         <h2 class="section-title mt-2">{home.contactHeading}</h2>
         <p class="mt-4 text-lg text-fg-muted">{home.contactIntro}</p>
       </div>
-      <div class="mt-12 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
         <ContactForm />
         <div class="space-y-6">
           <div class="card p-7">
             <h3 class="text-2xl font-semibold text-navy-800 dark:text-white">Get in touch directly</h3>
             <ul class="mt-5 space-y-4">
-              <li><a href={contact.phoneHref} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="phone" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Phone</span><span class="font-semibold">{contact.phone}</span></span></a></li>
+              <li><a href={contact.phoneHref} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="phone" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Phone</span><span class="font-semibold">{contact.phone}</span></span></a></li>
               <li><a href={`mailto:${contact.email}`} class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="mail" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Email</span><span class="block break-all font-semibold">{contact.email}</span></span></a></li>
-              <li class="flex items-center gap-4"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="pin" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Location</span><span class="font-semibold">{contact.location}</span><span class="block text-sm text-fg-muted">{contact.serviceArea}</span></span></li>
-              <li><a href={contact.facebook} rel="noopener" class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="facebook" class="size-5" /></span><span><span class="block text-sm text-fg-muted">Facebook</span><span class="font-semibold">Follow us {contact.facebookHandle}</span></span></a></li>
+              <li class="flex items-center gap-4"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="pin" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Location</span><span class="font-semibold">{contact.location}</span><span class="block text-sm text-fg-muted">{contact.serviceArea}</span></span></li>
+              <li><a href={contact.facebook} rel="noopener" class="flex items-center gap-4 hover:text-accent-ink"><span class="grid size-11 place-items-center rounded-xl bg-brand-soft text-brand-ink dark:bg-brand/15 dark:text-brand"><Icon name="facebook" class="size-5" /></span><span class="min-w-0"><span class="block text-sm text-fg-muted">Facebook</span><span class="font-semibold">Follow us {contact.facebookHandle}</span></span></a></li>
             </ul>
           </div>
           <div class="rounded-2xl bg-navy-800 p-7 text-white">
@@ -224,7 +234,18 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
 <script>
   const btn = document.getElementById('more-projects');
   btn?.addEventListener('click', () => {
-    document.querySelectorAll('.project-more').forEach((el) => el.classList.remove('hidden'));
+    const more = [...document.querySelectorAll<HTMLElement>('.project-more')];
+    const first = more.find((el) => el.offsetParent === null);
+    more.forEach((el) => el.classList.remove('js:hidden', 'js:max-sm:hidden'));
     btn.remove();
+    first?.querySelector('a')?.focus({ preventScroll: true });
   });
+  document.querySelectorAll<HTMLButtonElement>('[data-expand-quote]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.querySelector('span')!.textContent = open ? 'Read less' : 'Read more';
+      document.getElementById(b.getAttribute('aria-controls')!)?.classList.toggle('js:max-sm:line-clamp-6', !open);
+    }),
+  );
 </script>

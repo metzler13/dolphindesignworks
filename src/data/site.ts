@@ -69,7 +69,7 @@ export const process: { title: string; text: string; icon: IconName; points: str
   {
     title: 'Design & Development',
     icon: 'network',
-    text: "I will craft your custom website with modern design principles, ensuring it's both beautiful and functional across all devices and browsers.",
+    text: "We will craft your custom website with modern design principles, ensuring it's both beautiful and functional across all devices and browsers.",
     points: ['Custom Responsive Design', 'Modern User Interface', 'Performance Optimization'],
   },
   {

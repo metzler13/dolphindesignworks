@@ -485,7 +485,7 @@
         "status": "published",
         "data": {
           "title": "Homepage",
-          "hero_eyebrow": "More than 20 years of experience",
+          "hero_eyebrow": "20+ years of web design",
           "hero_highlight": "Affordable",
           "hero_title": "Web Design",
           "hero_subtitle": "for Central Ohio Small Businesses",
@@ -549,7 +549,7 @@
             {
               "icon": "network",
               "title": "Design & Development",
-              "text": "I will craft your custom website with modern design principles, ensuring it's both beautiful and functional across all devices and browsers.",
+              "text": "We will craft your custom website with modern design principles, ensuring it's both beautiful and functional across all devices and browsers.",
               "points": "Custom Responsive Design\nModern User Interface\nPerformance Optimization"
             },
             {

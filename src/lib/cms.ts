@@ -48,7 +48,7 @@ export type Contact = Awaited<ReturnType<typeof getContact>>;
 export async function getHomepage(astro: Ctx) {
   const d = await homepageEntry(astro);
   return {
-    heroEyebrow: str(d.hero_eyebrow, 'More than 20 years of experience'),
+    heroEyebrow: str(d.hero_eyebrow, '20+ years of web design'),
     heroHighlight: str(d.hero_highlight, 'Affordable'),
     heroTitle: str(d.hero_title, 'Web Design'),
     heroSubtitle: str(d.hero_subtitle, 'for Central Ohio Small Businesses'),
@@ -95,7 +95,7 @@ async function ordered(astro: Ctx, collection: 'projects' | 'testimonials') {
 export async function getProjects(astro: Ctx) {
   return (await ordered(astro, 'projects')).map((e) => {
     const d = e.data as Row;
-    return { name: String(d.name ?? ''), domain: String(d.domain ?? '').replace(/^https?:\/\//, '').replace(/\/+$/, ''), screenshot: d.screenshot as { id: string; src?: string; alt?: string } | undefined };
+    return { name: String(d.name ?? ''), domain: String(d.domain ?? '').replace(/^https?:\/\//, '').replace(/\/+$/, ''), screenshot: d.screenshot as { id: string; src?: string; alt?: string; width?: number; height?: number } | undefined };
   });
 }
 

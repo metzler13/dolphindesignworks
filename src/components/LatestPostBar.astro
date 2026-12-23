@@ -9,11 +9,11 @@ const show = post && isRecent(post);
 const title = post ? (post.data as { title?: string }).title : '';
 ---
 {show && (
-  <a href={`/${post!.id}/`} class="group block bg-brand-soft px-4 py-2.5 text-navy-800 sm:px-6">
-    <span class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-sm sm:text-base">
-      <span class="rounded-full bg-brand px-3 py-0.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy-950">New article</span>
-      <span class="font-bold group-hover:underline group-hover:underline-offset-4">{title}</span>
-      <span class="inline-flex items-center gap-1 font-extrabold text-brand-ink">Read it <Icon name="arrow" class="size-4" /></span>
+  <a href={`/${post!.id}/`} class="group flex min-h-11 items-center bg-brand-soft px-4 py-2 text-navy-800 sm:px-6 sm:py-2.5 dark:bg-navy-800 dark:text-white">
+    <span class="mx-auto flex min-w-0 max-w-6xl items-center justify-center gap-x-3 gap-y-1 text-sm sm:flex-wrap sm:text-center sm:text-base">
+      <span class="shrink-0 rounded-full bg-brand px-3 py-0.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy-950">New<span class="max-sm:sr-only"> article</span></span>
+      <span class="min-w-0 truncate font-bold sm:whitespace-normal group-hover:underline group-hover:underline-offset-4">{title}</span>
+      <span class="inline-flex shrink-0 items-center gap-1 font-extrabold text-accent-ink"><span class="max-sm:sr-only">Read it</span> <Icon name="arrow" class="size-4" /></span>
     </span>
   </a>
 )}
