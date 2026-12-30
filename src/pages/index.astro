@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { Image as CmsImage } from 'emdash/ui';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import BlogPromo from '../components/BlogPromo.astro';
 import LatestPostBar from '../components/LatestPostBar.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { projects as fallbackProjects } from '../data/site';
 import { getContact, getHomepage, getPosts, getProjects, getTestimonials } from '../lib/cms';
 import headshot from '../assets/uploads/2025-09-rick-headshot-gray-polo-home-office.png';
@@ -19,8 +19,6 @@ const latestPosts = await getPosts(Astro, 3);
 // Long pages are tiring on a phone, so phones start with 3 projects (6 on larger screens) and shortened quotes.
 const LONG_QUOTE = 280;
 const moreClass = (i: number) => (i >= 6 ? 'project-more js:hidden' : i >= 3 ? 'project-more js:max-sm:hidden' : '');
-// Ask for screenshots at their own proportions: the image service crops to the center otherwise and cuts off headlines.
-const shotHeight = (s: { width?: number; height?: number }) => (s.width && s.height ? Math.round((800 * s.height) / s.width) : 400);
 const projectCount = cmsProjects.length || fallbackProjects.length;
 ---
 <BaseLayout>
@@ -131,37 +129,11 @@ const projectCount = cmsProjects.length || fallbackProjects.length;
           <p class="mt-4 text-lg text-white/75">{home.projectsIntro}</p>
         </div>
       </div>
-      <ul class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {cmsProjects.length > 0 ? cmsProjects.map((p, i) => (
-          <li class={moreClass(i)}>
-            <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
-              <div class="overflow-hidden">
-                {p.screenshot && <CmsImage image={p.screenshot} alt={p.screenshot.alt || `Homepage of the ${p.name} website`} width={800} height={shotHeight(p.screenshot)} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[2/1] w-full object-cover object-left-top transition duration-500 group-hover:scale-105" />}
-              </div>
-              <div class="flex items-center justify-between gap-3 p-5">
-                <div>
-                  <h3 class="text-lg font-semibold">{p.name}</h3>
-                  <p class="text-sm text-white/65">{p.domain}</p>
-                </div>
-                <Icon name="external" class="size-5 shrink-0 text-white/50 transition group-hover:text-brand" />
-              </div>
-            </a>
-          </li>
+          <li class={moreClass(i)}><ProjectCard name={p.name} domain={p.domain} cmsImage={p.screenshot} /></li>
         )) : fallbackProjects.map((p, i) => (
-          <li class={moreClass(i)}>
-            <a href={`https://${p.domain}`} target="_blank" rel="noopener" class="group block overflow-hidden rounded-2xl bg-navy-800 ring-1 ring-white/10 transition hover:ring-brand">
-              <div class="overflow-hidden">
-                <Image src={p.image} alt={`Homepage of the ${p.name} website`} widths={[400, 640, 800]} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" class="aspect-[2/1] w-full object-cover object-left-top transition duration-500 group-hover:scale-105" />
-              </div>
-              <div class="flex items-center justify-between gap-3 p-5">
-                <div>
-                  <h3 class="text-lg font-semibold">{p.name}</h3>
-                  <p class="text-sm text-white/65">{p.domain}</p>
-                </div>
-                <Icon name="external" class="size-5 shrink-0 text-white/50 transition group-hover:text-brand" />
-              </div>
-            </a>
-          </li>
+          <li class={moreClass(i)}><ProjectCard name={p.name} domain={p.domain} image={p.image} /></li>
         ))}
       </ul>
       <div class="mt-10 hidden text-center js:block">
