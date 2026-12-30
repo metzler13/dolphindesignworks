@@ -17,6 +17,10 @@ const prefixes: [string, string][] = [
   ['/author/', '/'],
   ['/wp-admin/', '/'],
 ];
+// Old WordPress addresses with no replacement: answer 410 Gone so Google drops them for good
+// (theme files, and a demo post that came with the old theme).
+const gonePrefixes = ['/wp-content/', '/wp-includes/'];
+const gone = new Set(['/innovative-techniques-in-todays-building-industry/']);
 // WordPress short links: /?p=123 and /?page_id=123.
 const legacyIds: Record<string, string> = {
   3: '/privacy-policy/',
@@ -41,6 +45,12 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const id = pathname === '/' ? (searchParams.get('p') ?? searchParams.get('page_id')) : null;
     const target = exact[pathname] ?? prefixes.find(([p]) => pathname.startsWith(p))?.[1] ?? (id ? legacyIds[id] : undefined);
     if (target) return context.redirect(target, 301);
+    if (gone.has(pathname) || gonePrefixes.some((p) => pathname.startsWith(p))) {
+      return new Response('This page no longer exists.', { status: 410, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+    }
+    // WordPress per-post feeds (/some-post/feed/) -> the post itself; /comments/feed/ -> the site feed.
+    const feed = /^\/(.+?)\/feed\/?$/.exec(pathname);
+    if (feed) return context.redirect(feed[1] === 'comments' ? '/rss.xml' : `/${feed[1]}/`, 301);
     // Public pages always end in a slash (/privacy-policy/), like the old WordPress URLs.
     if (!pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(pathname) && !pathname.startsWith('/_')) {
       return context.redirect(pathname + '/' + context.url.search, 301);
