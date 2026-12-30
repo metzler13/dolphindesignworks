@@ -88,7 +88,7 @@ export const projects: { name: string; domain: string; image: ImageMetadata }[] 
   { name: 'Forward Financial Group', domain: 'forwardfinancialgroup.com', image: ffg },
   { name: "St John's Lutheran", domain: 'stjohnslinnville.org', image: stjohns },
   { name: 'Villages at Sycamore Creek HOA', domain: 'vschoa.com', image: vschoa },
-  { name: 'Xtreme Limo, LLC', domain: 'xtremelimo.com', image: xtreme },
+  { name: 'Xtreme Limo, LLC', domain: 'xtremelimocolumbus.com', image: xtreme },
   { name: 'Completely Clean', domain: 'completelycleancarpet.com', image: clean },
   { name: 'Ray Bar Co.', domain: 'raybarco.com', image: raybar },
   { name: "J's Lawn Care", domain: 'jlawncareinc.com', image: jlawn },
