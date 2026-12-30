@@ -45,13 +45,10 @@ const shot = 'aspect-[2/1] w-full bg-white object-cover object-top';
         ? <Image src={image} alt={alt} widths={[480, 720, 960]} sizes={sizes} class={shot} />
         : <div class="grid aspect-[2/1] place-items-center bg-navy-50 text-navy-700"><Icon name="layout" class="size-10" /></div>}
   </div>
-  <div class="flex flex-1 items-end justify-between gap-4 px-2 pb-1 pt-4">
-    <div class="min-w-0">
-      <h3 class="text-lg font-semibold leading-snug text-white">{name}</h3>
-      <p class="mt-0.5 truncate text-sm text-white/65">{domain}</p>
-    </div>
-    <span class="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-white/70 transition group-hover:text-brand">
-      Visit site <Icon name="external" class="size-4" />
+  <div class="flex items-start justify-between gap-4 px-2 pb-1 pt-4">
+    <h3 class="min-w-0 text-lg font-semibold leading-snug text-white">{name}</h3>
+    <span class="mt-0.5 inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-white/70 transition group-hover:text-brand">
+      Visit site <Icon name="external" class="size-4" /><span class="sr-only"> (opens in a new tab)</span>
     </span>
   </div>
 </a>
